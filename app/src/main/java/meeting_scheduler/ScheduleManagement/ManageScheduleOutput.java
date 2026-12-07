@@ -96,6 +96,17 @@ public class ManageScheduleOutput {
 
 
     /**
+     * RetrieveUpdateFromFile()
+     * Description: public method used to retrieve Json info from file. So any time a schedule is created
+     * all info is up to date
+     */
+    public void RetrieveUpdateFromFile() {
+        this.FilePeople = Scheduler_fileReader.readJson_FullPref();
+    } // RetrieveUpdateFromFile() 
+
+
+
+    /**
      * ConstructOutput()
      * Description: constructs the UI for the output schedule
      */
@@ -113,15 +124,6 @@ public class ManageScheduleOutput {
         Button      DeleteList              = new Button("X");
         // DeleteList.setId(Integer.toString(ScheduleNumber)); // sets Id to the list number
         // ############################################################
-
-
-        //int PersonAmmount = Schedules.getLast().USERIDs.size();
-
-        this.FilePeople = Scheduler_fileReader.readJson_FullPref();
-
-        // System Message
-        // 5 - SUCCESS | 19 - SCENE_CREATE_MainMenu | 10 - SYSTEM-FileAccess | 4 - try/catch File access Successful
-        SystemInfoManager.GET_SYSTEM_MESSAGE(5,19,10,4);
 
         // used in placement position of the schedule in the list
         int FlowPanePeopleAmmount = 0;
@@ -183,7 +185,7 @@ public class ManageScheduleOutput {
         // labels
         FullList                .setPrefSize(100,   120);
         ScheduleDay             .setPrefSize(100,   100);
-        ScheduletimeFrame       .setPrefSize(200,   200);
+        ScheduletimeFrame       .setPrefSize(250,   200);
 
         // button
         DeleteList              .setMaxSize(50, 50);
@@ -334,7 +336,7 @@ public class ManageScheduleOutput {
         String FullListText = String.format("| Full List: %-5s |", IsFullList);
 
         String DayToSchedule = this.SCHEDULES.getLast().GetWeekday();
-        String ScheduleDayText = String.format("| Day: %-3s |", DayToSchedule);
+        String ScheduleDayText = String.format("| Day: %-4s |", DayToSchedule);
 
         String TimeStart        = String.format(StartHour + ":" + startMinute + " " + StartingAMPM);
         String TimeEnd          = String.format(Endhour + ":" + EndMinute + " " + EndingAMPM);

@@ -36,6 +36,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -318,6 +319,9 @@ public class SceneScheduling {
 
         // fires the reset people button to ensure an up to date list of people in the file is always loaded in
         this.ButtonResetPeople.fire();
+
+        // fires to ensure the schdeule output manager always has the up to date list of json file info
+        this.ScheduleOutputManager.RetrieveUpdateFromFile();
 
         // unfades nodes
         this.UnfadeMenuNodes.play();
@@ -1254,18 +1258,21 @@ public class SceneScheduling {
                 String SelectedPerson = ComboBoxPeopleScheduleList[this.ComboBoxPeopleSelectedPosition];
 
                 // gets the user id of the selected person
-                String SelectedPersonID = String.valueOf(ComboBoxPeopleScheduleListIDs[this.ComboBoxPeopleSelectedPosition]);
-                String SelectedPersonPosition = String.valueOf(this.ComboBoxPeopleSelectedPosition);
-                int SelectedpositionInt = Integer.parseInt(SelectedPersonPosition);
+                String SelectedPersonID         = String.valueOf(ComboBoxPeopleScheduleListIDs[this.ComboBoxPeopleSelectedPosition]);
+                String SelectedPersonPosition   = String.valueOf(this.ComboBoxPeopleSelectedPosition);
+                int SelectedpositionInt         = Integer.parseInt(SelectedPersonPosition);
 
                 // removes that person from the combobox
                 this.Selectable_PersonList.getItems().remove(SelectedPerson);
-                // replaces the name with Selected, thi is necessary in order for position selection to remain functional
+
+                // replaces the name with Selected, this is necessary in order for position selection to remain functional
                 this.Selectable_PersonList.getItems().add(SelectedpositionInt, this.SELECTED);
 
                 // creates new text object with the string value of the combobox, with the relative position as its id so it can be retrieved later
                 Text AddedPerson = new Text(SelectedPerson);
+                AddedPerson.setFont(Font.font("Monospaced", AddedPerson.getFont().getSize()));
                 AddedPerson.setId(SelectedPersonPosition);
+
                 // adds them to the seleted list of people
                 this.AddedPeople.getChildren().add(AddedPerson);
 
@@ -1281,8 +1288,8 @@ public class SceneScheduling {
 
                 // System Message
                 // ############################################################
-                // 5 - SUCCESS | 19 - SCENE_CREATE_MainMenu | 12 - USER-ButtonPress | 16 - Data has been added
-                SystemInfoManager.GET_SYSTEM_MESSAGE(5,19,12,16);
+                // 5 - SUCCESS | 16 - MANAGESCHEDULE_Schedule | 12 - USER-ButtonPress | 16 - Data has been added
+                SystemInfoManager.GET_SYSTEM_MESSAGE(5,16,12,16);
                 // ############################################################
 
             } else {
@@ -1313,7 +1320,7 @@ public class SceneScheduling {
                 this.AddedPeople.getChildren().removeLast();
 
                 // Reset the comboBox with the full List
-                String PersonToAddComboBox= ComboBoxPeopleScheduleList[PositionToAdd];
+                String PersonToAddComboBox = ComboBoxPeopleScheduleList[PositionToAdd];
 
                 // removes the 'Selected' from the combobox
                 this.Selectable_PersonList.getItems().remove(PositionToAdd);

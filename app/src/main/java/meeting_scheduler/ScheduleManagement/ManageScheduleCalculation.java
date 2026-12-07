@@ -9,15 +9,17 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedList;
+
 import com.fasterxml.jackson.core.exc.StreamReadException;
 import com.fasterxml.jackson.databind.DatabindException;
-import meeting_scheduler.global;
-import meeting_scheduler.SystemInfoManager;
+
 import meeting_scheduler.DataHolder.PreferenceFull;
 import meeting_scheduler.DataHolder.PreferenceTime;
 import meeting_scheduler.FileManagement.ManageFilePaths;
 import meeting_scheduler.FileManagement.ManageJsonFile;
+import meeting_scheduler.SystemInfoManager;
 import meeting_scheduler.UserInput.InputWeek;
+import meeting_scheduler.global;
 // ############################################################
 
 
@@ -68,6 +70,7 @@ public class ManageScheduleCalculation {
     // TODO: may remove later
     private PreferenceTime                      Calc_ViableSchedule;        // Used to set viable time intervals in the ScheduleList LinkedList.
 
+    private LinkedList<String>                  finalIDList = new LinkedList<>();
     private boolean                             Calc_IdealSchedule = false; // denotes if a time interval in ScheduleList contians everyone the user wants scheduled;
     // ############################################################
 
@@ -107,7 +110,7 @@ public class ManageScheduleCalculation {
         try {
             Paramater_Init_FullList();
         } catch (IOException e) {
-            e.printStackTrace();
+            // TODO: error message
         }
 
     } // ManageScheduleCalculation()
@@ -558,7 +561,7 @@ public class ManageScheduleCalculation {
         // ensures arrays are initialized with correct values
         Arrays.fill(HourPrevalence, 0);
         Arrays.fill(MinStartRange, 0);
-        Arrays.fill(MinEndRange, 59);
+        Arrays.fill(MinEndRange, 60);
 
         // preference variables to store an interval in a selected datacard
         // these values store exisiting employee preference daya to be compared against user selected intervals (above)
@@ -687,15 +690,29 @@ public class ManageScheduleCalculation {
 
             (EmployeeHourRelation[x][0]) = Arrays.stream(temp).filter(num -> num >= 0).toArray();
 
-
             System.out.println("Full ID Set: " + Arrays.toString((int[]) EmployeeHourRelation[x][0]));
         }
+
+
+        // Adjusting Schedules
+        // ############################################################
+        // the for loop iterates over each hour of the day.
+        // each loop it will check the current id set for that hour and
+        // then in the while loop, it will continue to iterat over the subsequent
+        // hours setting NextIds to that id set while CurrentIds remain the same.
+        // the while loop will continue until the sets contain different ids
+        // when this happens, a schedule will be created with that id set.
+        // ############################################################
 
         // loop through every hour in the pinterval
         for (int hourPos = IntervalStartHour; hourPos < IntervalEndHour; hourPos++) {
             // only check ids if there is at least a single available person to be scheduled
             if (HourPrevalence[hourPos] > 0) {
                 
+
+                // CurrentIDs - beginning set of ids to be compared against
+                // NextIDs - contious new set of ids to compare
+                // ############################################################
                 // get the current ids available to be scheduled at a given hour
                 CurrentIDs = (int[]) EmployeeHourRelation[hourPos][0];
                 Arrays.sort(CurrentIDs);
@@ -703,32 +720,45 @@ public class ManageScheduleCalculation {
                 // get the current ids available to be scheduled at a given hour to be compared to CurrentIDs
                 NextIDs = (int[]) EmployeeHourRelation[hourPos][0];
                 Arrays.sort(NextIDs);
+                // ############################################################
 
-                if (Arrays.equals(CurrentIDs, NextIDs)) {
-                    
-                    hourStartTime = hourPos;
-                    hourEndingTime = hourPos;
-                    System.out.println("Hour start " + hourStartTime);
+                // For each loop, only
+                //if (Arrays.equals(CurrentIDs, NextIDs)) {
 
-
-                    while ( (Arrays.equals(CurrentIDs, NextIDs)) && (hourEndingTime < IntervalEndHour) && (HourPrevalence[hourPos] > 0)) {
-                        // get the current ids available to be scheduled at a given hour to be compared to CurrentIDs
-                        NextIDs = (int[]) EmployeeHourRelation[hourEndingTime][0];
-                        Arrays.sort(NextIDs);
-                        hourEndingTime++;
-                        System.out.println("Hour increment " + hourEndingTime);
-                    }
-
-                    hourEndingTime--;
-                    System.out.println("Hour end " + hourEndingTime);
+                // both default to the current hourPos each time a new set of ids is compared
+                // ############################################################
+                hourStartTime   = hourPos; // hourStartTime - starting hour interval
+                hourEndingTime  = hourPos; // hourEndingTime - ending hour interval
+                // ############################################################
 
 
-                    // ensure that the ending never comes before the start time
-                    if (hourEndingTime < hourStartTime ) {
-                        hourEndingTime = hourStartTime;
-                    } 
+                System.out.println("Hour start " + hourStartTime);
+
+                // while the arrays of CurrentIDs/NextIDs are the same increment the hour
+                // ############################################################
+                while ( (Arrays.equals(CurrentIDs, NextIDs)) && (hourEndingTime < IntervalEndHour) && (HourPrevalence[hourPos] > 0)) {
+                    // get the current ids available to be scheduled at a given hour to be compared to CurrentIDs
+                    NextIDs = (int[]) EmployeeHourRelation[hourEndingTime][0];
+                    Arrays.sort(NextIDs);
+                    hourEndingTime++;
+                    System.out.println("Hour increment " + hourEndingTime);
+                }
+                // ############################################################
 
 
+                // because NextIDs is set before incrmenting hourEndingTime, hourEndingTime is incremented twice before the while loop ends
+                hourEndingTime = hourEndingTime - 2;
+                System.out.println("Hour end " + hourEndingTime);
+
+
+                // ensure that the ending never comes before the start time
+                if (hourEndingTime < hourStartTime ) {
+                    hourEndingTime = hourStartTime;
+                } 
+
+
+                // add schedule only if the ucrrent list contains ids
+                if (CurrentIDs.length > 0) {
                     // Create a schedule with this time frame
                     // CalculateSpecificRange(StartHour, MinStartRange[StartHour], EndHour, MinEndRange[EndHour], IntervalDay);
                     FilteredIdList = Arrays.stream(CurrentIDs).filter(num -> num >= 0).toArray();
@@ -738,27 +768,37 @@ public class ManageScheduleCalculation {
                         System.out.println("filtered list: " + FilteredIdList[x]);
                     }
 
-                    if (FilteredIdList.length > 0) {
-                        System.out.println("Added to Calc_SpecificRangeIDs");
-                        System.out.println("Day: " + IntervalDay);
-                        System.out.println("Start hour: " + hourStartTime);
-                        System.out.println("End Hour: " + hourEndingTime);
+                    System.out.println("Added to Calc_SpecificRangeIDs");
+                    System.out.println("Day: " + IntervalDay);
+                    System.out.println("Start hour: " + hourStartTime);
+                    System.out.println("End Hour: " + hourEndingTime);
+
+                    // minute end range is a valid time input
+                    if (MinEndRange[hourEndingTime] < 60) {
                         Calc_SpecificRangeIDs.add(FilteredIdList);
                         Calc_SpecificRangeSet.add(new PreferenceTime(IntervalDay, hourStartTime, MinStartRange[hourStartTime], hourEndingTime, MinEndRange[hourEndingTime]));
+                    // minute range has not been altered increment ending hour and set end minute time to 0
+                    // i.e 4:60pm becomes 5:00pm
+                    } else {
+                        Calc_SpecificRangeIDs.add(FilteredIdList);
+                        Calc_SpecificRangeSet.add(new PreferenceTime(IntervalDay, hourStartTime, MinStartRange[hourStartTime], hourEndingTime + 1, 0));
                     }
 
-                    // reduce by 1, as the for loop will bring it back to this position in the next loop;
-                    hourPos = hourEndingTime - 1;
+                } // if (CurrentIDs.length > 0)
 
-                } // if (Arrays.equals(CurrentIDs, NextIDs))
+                // update hourPos to the current ending position for the next loop
+                hourPos = hourEndingTime;
 
-
-
+                //} // if (Arrays.equals(CurrentIDs, NextIDs))
 
             } // if (HourPrevalence[hourPos] > 0) 
 
         } // for (int hourPos = IntervalStartHour; hourPos < IntervalEndHour; hourPos++)
 
+        System.out.println("Minute");
+        for (int x = 0; x < 24; x++) {
+            System.out.println("Min: " + MinEndRange[x]);
+        }
 
     } // CalculateInterval()
 
@@ -791,6 +831,7 @@ public class ManageScheduleCalculation {
         // calculation variables
         // ############################################################
         int[]           CurrentIdList;      // Id list stored in Calc_SpecificRangeIDs at a given position
+        int[]           nextIdList;         // Id List at the next interval if it exists
         PreferenceTime  CurrentTimeSet;     // current preference for a given id set
         PreferenceFull  CurrentPreference;  // current preference for a given id in FilteredIdList
         // ############################################################
@@ -805,25 +846,28 @@ public class ManageScheduleCalculation {
             // Id list and preferences
             CurrentIdList       = Calc_SpecificRangeIDs.get(DuelPosition);
             CurrentTimeSet      = Calc_SpecificRangeSet.get(DuelPosition);
-            // user submitted preference day and time
+            // User submitted preference day and time
+            // Used to compare -> do not alter
             int     IntervalStartHour   = CurrentTimeSet.GetStartTimeHour();
             int     IntervalStartMin    = CurrentTimeSet.GetStartTimeMin();
             int     IntervalEndHour     = CurrentTimeSet.GetEndTimeHour();
             int     IntervalEndMin      = CurrentTimeSet.GetEndTimeMin();
             String  IntervalDay         = CurrentTimeSet.GetWeekDay();
             // preference variables to store an interval in a selected datacard
-            int     PreferenceStartHour = 0;
-            int     PreferenceStartMin  = 0;
-            int     PreferenceEndHour   = 23;
-            int     PreferenceEndMin    = 59;
+            // Stores employee preferece, update each iteration to new preference for comaprison
+            int     EmpPrefStartHour    = 0;
+            int     EmpPrefStartMin     = 0;
+            int     EmpPrefEndHour      = 23;
+            int     EmpPrefEndMin       = 59;
+            String  EmpPrefDay;         // TODO: possibly change to a default value
             // latest and earliest start times throughout all intervals in this time preference
             int earliestStartTimeHour   = 23;   // Earliest hour a person CAN be scheduled on
             int earliestStartTimeMin    = 59;   // minute for the earliest hour that a person CAN be scheduled on
-            int latestStartTimeHour     = 0;    // latest hour a person CAN be scheduled on
-            int latestStartTimeMin      = 0;    // minute for the latest hour a person CAN be scheduled on
-            // latest and earliest end times throughout all intervals in this time preference
             int earliestEndTimeHour     = 23;   // Earliest hour a person CAN'T be scheduled on
             int earliestEndTimeMin      = 59;   // minute for the earliest hour a person CAN'T be scheduled on
+            // latest and earliest end times throughout all intervals in this time preference
+            int latestStartTimeHour     = 0;    // latest hour a person CAN be scheduled on
+            int latestStartTimeMin      = 0;    // minute for the latest hour a person CAN be scheduled on
             int latestEndTimeHour       = 0;    // latest Hour a person CAN'T be scheduled on
             int latestEndTimeMin        = 0;    // minute for the latest Hour a Person CANN'T be scheduled on
             // ############################################################
@@ -845,97 +889,112 @@ public class ManageScheduleCalculation {
 
                     CurrentPreference = FullListKeyValuePair.get(CurrentIdList[IdPos]);
 
+                    // ensure the object isn't null
                     if (CurrentPreference != null) {
 
                         // Iterate through each interval a person in the ID list (CurrentIdList) has.
                         for (int interval = 0; interval < CurrentPreference.GetIntervals().length; interval++) {
 
-                            PreferenceStartHour = CurrentPreference.GetIntervals()[interval].GetStartTimeHour();
-                            PreferenceStartMin  = CurrentPreference.GetIntervals()[interval].GetStartTimeMin();
-                            PreferenceEndHour   = CurrentPreference.GetIntervals()[interval].GetEndTimeHour();
-                            PreferenceEndMin    = CurrentPreference.GetIntervals()[interval].GetEndTimeMin();
-
-
-                            // Checks latest Start time
-                            // ############################################################
-                            // if the preference time comes on or after the interval and on or after the current latest start time
-                            if ( (PreferenceStartHour >= IntervalStartHour) && (PreferenceStartHour >= latestStartTimeHour) ) {
-                                
-                                // preference lies on the same hour interval and the minute lies after the current latest start time minute
-                                if ( (PreferenceStartHour == latestStartTimeHour) && (PreferenceStartMin > latestStartTimeMin) ){
-                                    latestStartTimeMin = PreferenceStartMin;
-                                }
-
-                                // preference lies after the current latest start time hour
-                                if (PreferenceStartHour > latestStartTimeHour) {
-                                    latestStartTimeHour = PreferenceStartHour;
-                                    latestStartTimeMin = PreferenceStartMin;
-                                }
-
-                            } // if ( (PreferenceStartHour >= IntervalStartHour) && (PreferenceStartHour >= latestStartTimeHour) )
-                            // ############################################################
+                            // preference for each employee within this interval
+                            EmpPrefStartHour    = CurrentPreference.GetIntervals()[interval].GetStartTimeHour();
+                            EmpPrefStartMin     = CurrentPreference.GetIntervals()[interval].GetStartTimeMin();
+                            EmpPrefEndHour      = CurrentPreference.GetIntervals()[interval].GetEndTimeHour();
+                            EmpPrefEndMin       = CurrentPreference.GetIntervals()[interval].GetEndTimeMin();
+                            EmpPrefDay          = CurrentPreference.GetIntervals()[interval].GetWeekDay();
                             
+                            // ensure the interval lies on the correct day
+                            if (EmpPrefDay.equals(IntervalDay)) {
 
-                            // Checks earliest start time
-                            // ############################################################
-                            // preference comes after or on the start interval and before or on the current earliest start time
-                            if ( (PreferenceStartHour >= IntervalStartHour) && (PreferenceStartHour <= earliestStartTimeHour) ) {
-                                
-                                // preference lies on the same hour interval and the minute lies before the current earliest minute time
-                                if ( (PreferenceStartHour == earliestStartTimeHour) && (PreferenceStartMin < earliestStartTimeMin) ) {
-                                    earliestStartTimeMin = PreferenceStartMin;
-                                }
+                                // Checks earliest start time a user can be scheduled
+                                // moves the time back if a new employee preference comes before it
+                                // ############################################################
+                                // preference comes after or on the user selected interval
+                                // preference comes on or before a previously held earliest start time
+                                if ( (EmpPrefStartHour >= IntervalStartHour) && (EmpPrefStartHour <= earliestStartTimeHour) ) {
+                                    
+                                    // employee preference is the same hour as the previously held earleist start time, hour remains the same
+                                    // employee preference minute comes before the previously held earliest minute for this hour
+                                    if ( (EmpPrefStartHour == earliestStartTimeHour) && (EmpPrefStartMin < earliestStartTimeMin) ) {
+                                        earliestStartTimeMin = EmpPrefStartMin;
+                                    }
 
-                                // if the preference hour comes after the current latest hour change both hour and minute to the new latest times
-                                if (PreferenceStartHour < earliestStartTimeHour) {
-                                    earliestStartTimeHour   = PreferenceStartHour;
-                                    earliestStartTimeMin    = PreferenceStartMin;
-                                }
+                                    // employee preference comes before the previously held earliest start time, change both the hour and minute to reflect this
+                                    if (EmpPrefStartHour < earliestStartTimeHour) {
+                                        earliestStartTimeHour   = EmpPrefStartHour;
+                                        earliestStartTimeMin    = EmpPrefStartMin;
+                                    }
 
-                            } // ( (PreferenceStartHour >= IntervalStartHour) && (PreferenceStartHour <= earliestStartTimeHour) )
-                            // ############################################################
-
-
-
-                            // checks latest end time
-                            // ############################################################
-                            // preference time comes on or after the end interval and on or after the latest end time
-                            if ( (PreferenceEndHour <= IntervalEndHour) && (PreferenceEndHour >= latestEndTimeHour) ) {
-                                
-                                // preference hour lies on the same interval, preference minute comes after the current latest end minute
-                                if ( (PreferenceEndHour == latestEndTimeHour) && (PreferenceEndMin > latestEndTimeMin) ){
-                                    latestEndTimeMin = PreferenceEndMin;
-                                }
-
-                                // if the preference hour comes after the current latest hour change both hour and minute to the new latest times
-                                if (PreferenceEndHour > latestEndTimeHour) {
-                                    latestEndTimeHour = PreferenceEndHour;
-                                    latestEndTimeMin = PreferenceEndMin;
-                                }
-
-                            }
-                            // ############################################################
+                                } // ( (EmpPrefStartHour >= IntervalStartHour) && (EmpPrefStartHour <= earliestStartTimeHour) )
+                                // ############################################################
 
 
-                            // checks earliest end time
-                            // ############################################################
-                            // preference comes after or on the end interval and before or on the current earliest end time
-                            if ( (PreferenceEndHour <= IntervalEndHour) && (PreferenceEndHour <= earliestEndTimeHour) ) {
-                                
-                                // preference lies on the same hour interval and the minute lies before the current earliest minute time
-                                if ( (PreferenceEndHour == earliestEndTimeHour) && (PreferenceEndMin < earliestEndTimeMin) ){
-                                    earliestEndTimeMin = PreferenceEndMin;
-                                }
 
-                                // if the preference hour comes before the current latest hour change both hour and minute to the new earliest times
-                                if (PreferenceEndHour < earliestEndTimeHour) {
-                                    earliestEndTimeHour = PreferenceEndHour;
-                                    earliestEndTimeMin = PreferenceEndMin;
-                                }
+                                // checks earliest end time a user can be scheduled
+                                // moves the time back if a new employee preference comes before it
+                                // ############################################################
+                                // preference comes after or on the end interval and before or on the current earliest end time
+                                if ( (EmpPrefEndHour <= IntervalEndHour) && (EmpPrefEndHour <= earliestEndTimeHour) ) {
+                                    
+                                    // employee preference is the same hour as the previously held earleist end time, hour remains the same
+                                    // employee preference minute comes before the previously held end minute for this hour, update it
+                                    if ( (EmpPrefEndHour == earliestEndTimeHour) && (EmpPrefEndMin < earliestEndTimeMin) ){
+                                        earliestEndTimeMin = EmpPrefEndMin;
+                                    }
 
-                            }
-                            // ############################################################
+                                    // employee preference comes before the previously held earliest end time, change both the hour and minute to reflect this
+                                    if (EmpPrefEndHour < earliestEndTimeHour) {
+                                        earliestEndTimeHour = EmpPrefEndHour;
+                                        earliestEndTimeMin  = EmpPrefEndMin;
+                                    }
 
+                                } // if ( (EmpPrefEndHour <= IntervalEndHour) && (EmpPrefEndHour <= earliestEndTimeHour) ) {
+                                // ############################################################
+
+
+
+                                // Checks latest Start time an employee can be scheduled
+                                // move the time forward if a new preference comes after it.
+                                // ############################################################
+                                // if the preference time comes on or after the interval and on or after the current latest start time
+                                if ( (EmpPrefStartHour >= IntervalStartHour) && (EmpPrefStartHour >= latestStartTimeHour) ) {
+                                    
+                                    // preference lies on the same hour interval but the minute is later, update the minute only
+                                    if ( (EmpPrefStartHour == latestStartTimeHour) && (EmpPrefStartMin > latestStartTimeMin) ){
+                                        latestStartTimeMin = EmpPrefStartMin;
+                                    }
+
+                                    // preference lies after the current latest hour, update both hour and minute to the new latest time
+                                    if (EmpPrefStartHour > latestStartTimeHour) {
+                                        latestStartTimeHour = EmpPrefStartHour;
+                                        latestStartTimeMin  = EmpPrefStartMin;
+                                    }
+
+                                } // if ( (EmpPrefStartHour >= IntervalStartHour) && (EmpPrefStartHour >= latestStartTimeHour) )
+                                // ############################################################
+
+
+
+                                // checks latest end time an employee can be scheduled
+                                // moves the time forward if a new preference comes after it
+                                // ############################################################
+                                // preference time comes on or after the end interval and on or after the latest end time
+                                if ( (EmpPrefEndHour <= IntervalEndHour) && (EmpPrefEndHour >= latestEndTimeHour) ) {
+                                    
+                                    // preference hour lies on the same interval, employee minute comes later, update the minute only
+                                    if ( (EmpPrefEndHour == latestEndTimeHour) && (EmpPrefEndMin > latestEndTimeMin) ){
+                                        latestEndTimeMin = EmpPrefEndMin;
+                                    }
+
+                                    // if the preference hour comes after the current latest hour change both hour and minute to the new latest times
+                                    if (EmpPrefEndHour > latestEndTimeHour) {
+                                        latestEndTimeHour = EmpPrefEndHour;
+                                        latestEndTimeMin = EmpPrefEndMin;
+                                    }
+
+                                } // if ( (EmpPrefEndHour <= IntervalEndHour) && (EmpPrefEndHour >= latestEndTimeHour) ) {
+                                // ############################################################
+
+                            } // (EmpPrefDay.equals(IntervalDay)) {
 
                         } // for (int interval = 0; interval < CurrentPreference.GetIntervals().length; interval++)
 
@@ -945,29 +1004,46 @@ public class ManageScheduleCalculation {
 
 
 
-                // Check if all intervals overlap in some way
+
+
+                //CHECKs
+                System.out.println("earliestStartTimeHour:" + earliestStartTimeHour);
+                System.out.println("earliestStartTimeMin :" + earliestStartTimeMin);
+                System.out.println("earliestEndTimeHour  :" + earliestEndTimeHour);
+                System.out.println("earliestEndTimeMin   :" + earliestEndTimeMin);
+
+                System.out.println("latestStartTimeHour  :" + latestStartTimeHour);
+                System.out.println("latestStartTimeMin   :" + latestStartTimeMin);
+                System.out.println("latestEndTimeHour    :" + latestEndTimeHour);
+                System.out.println("latestEndTimeMin     :" + latestEndTimeMin);
+
+
+
+                // Check if any intervals do not overlap
                 // ############################################################
                 // if the earliest end time comes before the latest start time, there is an interval where not all people can be scheduled
                 // if this is true, then the schedule should condense to the latest end time and the earliest start time.
                 // if this is false, then the schedule should condesne to the earliest end time and the latest start time
 
-                // Situation TRUE   (at least two time don't overlap)
+                // Situation TRUE   (at least two times don't overlap)
                 // [--|++++++|-----------]  (time frame 1)
                 // [------------|+++++|--]  (time frame 2)
                 // 
-                // [--|+++++++++++++++|--]  (Usedtime frame that gets everyone)
+                // [--|+++++++++++++++|--]  (Usedtime frame that gets everyone)     (Earliest start - latest end)
 
                 // Situation FALSE  (all times overlap)
                 // [--|++++++|-----------]  (time frame 1)
                 // [-------|++++++++++|--]  (time frame 2)
                 //
-                // [-------|+|-----------]  (used time frame that gets everyone)
+                // [-------|+|-----------]  (used time frame that gets everyone)    (latest start - earliest end)
                 // ############################################################
                 
-                // earliest END hour is before the latest START hour
+
                 // Situation TRUE
+                // earliest END hour is before the latest START hour
                 if (earliestEndTimeHour < latestStartTimeHour) {
                     
+                    System.out.println("A");
                     // condense schedule to earliest START time and latest END time to get everyone
                     // ############################################################
                     Calc_ViableSchedule = new PreferenceTime(IntervalDay, earliestStartTimeHour, earliestStartTimeMin, latestEndTimeHour, latestEndTimeMin);
@@ -976,12 +1052,12 @@ public class ManageScheduleCalculation {
                 // earliest end hour is the same as the latest starting hour
                 } else if (earliestEndTimeHour == latestStartTimeHour) {
                     
-                    // check if their respecitve minutes overlap
+                    // Situation TRUE
                     // ealiest END time minute comes on or before the latest START time minute
                     // an overlap does not occur at this location
-                    // Situation TRUE
                     if (earliestEndTimeMin <= latestStartTimeMin) {
 
+                        System.out.println("B");
                         // condense schedule to earliest START time and latest END time to get everyone
                         // ############################################################
                         Calc_ViableSchedule = new PreferenceTime(IntervalDay, earliestStartTimeHour, earliestStartTimeMin, latestEndTimeHour, latestEndTimeMin);
@@ -991,23 +1067,25 @@ public class ManageScheduleCalculation {
                     // earliest END time minute comes after the latest START time minute
                     // on overlap occurs here though small
                     // Situation FALSE
-                    } else {
+                    } else if (earliestEndTimeMin > latestStartTimeMin) {
 
+                        System.out.println("C");
                         // condense to the latest START time and earliest END time hours hours with respective minutes
                         // Create A schedule preference time
                         // ############################################################
-                        Calc_ViableSchedule = new PreferenceTime(IntervalDay, latestStartTimeHour, latestStartTimeMin, earliestEndTimeHour, latestEndTimeMin);
+                        Calc_ViableSchedule = new PreferenceTime(IntervalDay, latestStartTimeHour, latestStartTimeMin, earliestEndTimeHour, earliestEndTimeMin);
                         // ############################################################
                     }
 
                 // All times overlap
                 // Situation FALSE
-                } else {
+                } else if (earliestEndTimeHour > latestStartTimeHour) {
 
+                    System.out.println("D");
                     // condense to the latest START time and earliest END time hours hours with respective minutes
                     // Create A schedule preference time
                     // ############################################################
-                    Calc_ViableSchedule = new PreferenceTime(IntervalDay, latestStartTimeHour, latestStartTimeMin, earliestEndTimeHour, latestEndTimeMin);
+                    Calc_ViableSchedule = new PreferenceTime(IntervalDay, latestStartTimeHour, latestStartTimeMin, earliestEndTimeHour, earliestEndTimeMin);
                     // ############################################################
 
                 }
@@ -1033,30 +1111,72 @@ public class ManageScheduleCalculation {
                 } // (IDsProvided == true)
 
 
-                //TODO: remove to class variable
                 // final id list used to create a schedule
-                LinkedList<String> ScheduleIDList = new LinkedList<>();
+                this.finalIDList.clear();
 
                 for (int pos = 0; pos < CurrentIdList.length; pos++) {
-                    ScheduleIDList.add(String.valueOf(CurrentIdList[pos]));
+                    finalIDList.add(String.valueOf(CurrentIdList[pos]));
                 }
 
 
 
                 // Full Schedule List
                 // ############################################################
-                Calc_FullScheduleList.add(new DataCompleteSchedule(IntervalDay, Calc_ViableSchedule, ScheduleIDList, Calc_IdealSchedule));
+                Calc_FullScheduleList.add(new DataCompleteSchedule(IntervalDay, Calc_ViableSchedule, finalIDList, Calc_IdealSchedule));
                 // ############################################################
 
             } else if (CurrentIdList.length == 1) {
 
-                //TODO: remove to class variable
-                // final id list used to create a schedule
-                LinkedList<String> ScheduleIDList = new LinkedList<>();
+                // check to see if the id exists in the next set
+                // if it does, get the latest time available for it before it overlaps with another time
+                int ID = CurrentIdList[0];
 
-                for (int pos = 0; pos < CurrentIdList.length; pos++) {
-                    ScheduleIDList.add(String.valueOf(CurrentIdList[pos]));
-                }
+
+
+
+
+                // TODO: may rework
+                if ((DuelPosition + 1) < Calc_SpecificRangeIDs.size()) {
+                    
+                    nextIdList = Calc_SpecificRangeIDs.get(DuelPosition);
+
+                    for (int NextHourID: nextIdList) {
+                        if (NextHourID == ID) {
+
+                            Calc_SpecificRangeSet.get(DuelPosition + 1);
+                            break;
+                        }
+                    } // for (int NextHourID: nextIdList)
+
+                } // if ((DuelPosition + 1) < Calc_SpecificRangeIDs.size())
+
+
+
+                if (UserPref_IDsProvided == true) {
+
+                    // sort so both arrays are in the same order, necessary so Arrays.equals can check them both properly
+                    // User selected IDs
+                    Arrays.sort(UserInput_PeopleList);
+                    // calculated schedule IDs
+                    Arrays.sort(CurrentIdList);
+
+                    if ( Arrays.equals(UserInput_PeopleList, CurrentIdList) ) {    // everyone the user wanted is on the list for this interval
+                        Calc_IdealSchedule = true;
+                    } else {                                                        // not everyone is on the list
+                        Calc_IdealSchedule = false;
+                    } // (UserInput_PeopleToSchedule.equals(Calc_AvailableIDs))
+
+                } else {
+                    // no users specified so no ideal schedule
+                    Calc_IdealSchedule = false;
+                } // (IDsProvided == true)
+
+
+
+                // final id list used to create a schedule
+                this.finalIDList.clear();
+
+                this.finalIDList.add(String.valueOf(ID));
                 
                 // Create A schedule preference time
                 // ############################################################
@@ -1065,7 +1185,7 @@ public class ManageScheduleCalculation {
 
                 // Full Schedule List
                 // ############################################################
-                Calc_FullScheduleList.add(new DataCompleteSchedule(IntervalDay, Calc_ViableSchedule, ScheduleIDList, Calc_IdealSchedule));
+                Calc_FullScheduleList.add(new DataCompleteSchedule(IntervalDay, Calc_ViableSchedule, this.finalIDList, Calc_IdealSchedule));
                 // ############################################################
             }
 

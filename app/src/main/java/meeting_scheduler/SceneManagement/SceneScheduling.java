@@ -74,14 +74,14 @@ public class SceneScheduling {
     // ############################################################
     private AnchorPane  Schedule_RootNode;          // ROOTNODE
     private ScrollPane  ScrollPaneHolderUIInput;    // INPUTHOLDER
-    private VBox        VBoxUI_INPUT;               // UIINPUT
-    private VBox        VBoxUI_People;              // -
+    private VBox        VBoxUI_INPT;               // UIINPUT
+    private VBox        VBoxUI_Empl;              // -
     private VBox        VBoxUI_List;                // -
-    private VBox        VBoxUI_WeekDay;             // -
+    private VBox        VBoxUI_Days;             // -
     private VBox        VBoxUI_Time;                // -
-    private VBox        VBoxUI_Calculation;         // -
+    private VBox        VBoxUI_Calc;         // -
     private ScrollPane  ScrollPaneHolderUIOutput;   // OUTPUTHOLDER
-    private VBox        VBOXUI_OUTPUT;              // UIOUTPUT
+    private VBox        VBOXUI_OTPT;              // UIOUTPUT
     // ############################################################
 
     // Buttons
@@ -208,13 +208,13 @@ public class SceneScheduling {
     private final String STYLE_E;       // default-label
     // ############################################################
 
-    // Global variables
+    // Class variables
     // ############################################################
-    private final int maxListAmmount;   // 20.0
-    private final String[] WEEKDAY;     // WeekDay list
-    private final int LENGTH_ID;        // 7
-    private final int LENGTH_NAME;      // 30
-    private final String SELECTED;      // 'SELECTED'
+    private final int       maxListAmmount;     // 20.0
+    private final int       LENGTH_ID;          // 7
+    private final int       LENGTH_NAME;        // 30
+    private final String    SELECTED;           // 'SELECTED'
+    private final String[]  WEEKDAY;            // WeekDay list
     // ############################################################
 
 
@@ -226,13 +226,13 @@ public class SceneScheduling {
      */
     public SceneScheduling(Stage stage) {
 
-        // Apllication
+        // APPLICATION STAGE
         // ############################################################
         // application stage    - Obejct containing all contents of the page, effectivley the applciaiton window
         this.ApplicationStage = stage;
         // ############################################################
 
-        // Data manager Objects
+        // DATA MANAGER OBJECTS
         // ############################################################
         // Schedule Calculator  - Object used to calculate viable schedules based off of input user preferences
         this.SCHEDULER_CALCULATOR = new ManageScheduleCalculation();
@@ -240,7 +240,7 @@ public class SceneScheduling {
         this.SCHEDULER_FILES = new ManageJsonFile(ManageFilePaths.GetLock_JSN_DataCard());
         // ############################################################
 
-        // calculating schedules
+        // SCHEDULE CALCULATION OBJECTS
         // ############################################################
         // observablelist to hold each schedule
         this.Schedules = FXCollections.observableArrayList();
@@ -248,63 +248,68 @@ public class SceneScheduling {
         this.CalculatedScheduleList = new LinkedList<>();
         // ############################################################
 
-
-        // Global variables
+        // GENERAL VARIABLES 
         // ############################################################
-        this.LENGTH_ID      = SystemInfoManager.GET_SYSTEM_VALUE_INT(global.BASICVALUESINT.INT, 9); // 9 - 7
-        this.LENGTH_NAME    = SystemInfoManager.GET_SYSTEM_VALUE_INT(global.BASICVALUESINT.INT, 10); // 10 - 30
-        this.maxListAmmount = SystemInfoManager.GET_SYSTEM_VALUE_INT(global.BASICVALUESINT.INT, 8); // 8 - 20
+        // int              - Holds the maximum character length of an ID value
+        this.LENGTH_ID      = SystemInfoManager.GET_SYSTEM_VALUE_INT(global.BASICVALUESINT.INT, 9);         // 9  -> 7
+        // int              - Holds the maximum character length of an Employee Name value
+        this.LENGTH_NAME    = SystemInfoManager.GET_SYSTEM_VALUE_INT(global.BASICVALUESINT.INT, 10);        // 10 -> 30
+        // int              - Holds the maximum length of scheduled lists to be displayed to the user
+        this.maxListAmmount = SystemInfoManager.GET_SYSTEM_VALUE_INT(global.BASICVALUESINT.INT, 8);         // 8  -> 20
+        // String[]         - Holds all Days of the week to be used in display and calculation
         this.WEEKDAY        = SystemInfoManager.GET_SYSTEM_VALUE_WEEK(global.WEEKTYPE.SHORT);
-        this.SELECTED       = SystemInfoManager.GET_SYSTEM_VALUE_STRING(global.BASICVALUESSTRING.TEXT, 11); // 11 - SELECTED
+        // String           - String value used to display when an employee has been selected for a schedule calculaiton to the UI
+        this.SELECTED       = SystemInfoManager.GET_SYSTEM_VALUE_STRING(global.BASICVALUESSTRING.TEXT, 11); // 11 -> "SELECTED"
         // ############################################################
 
-        // GRAPHICAL STYLING
+        // USER ADJUSTED CLASS VARIABLES
         // ############################################################
-        this.ANCHOR_TWO = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.ANCHOR, 3);  // 3 - 20
-        this.ANCHOR_ONE = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.ANCHOR, 1);  // 1 - 10
+        // LinkedList<String>           - current user inputed people they want to include in the schedule(s) - used to update the schedule calculator
+        this.SCHEDULE_IDS       = new LinkedList<>();
+        // int                          - maximum ammount of schedules to be displayed
+        this.SCHEDULE_LIST      = this.maxListAmmount;
+        // String[]                     - contains all user selected days
+        this.SCHEDULE_DAYS      = new InputWeek();
+        // LinkedList<PreferenceFull>   - holds a list of prefered times input by the user - max 4
+        this.SCHEDULE_TIMES     = new LinkedList<>(); //
+        // ############################################################
 
-        this.SPACING    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.SPACING, 0); // 0 - 10
-        this.PADDING    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.PADDING, 1); // 1 - 10
-
-        // 100.0 150.0 250.0 270.0 300.0 570.0 600.0
-        this.WIDTH_A    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.WIDTH, 1);   // 1 - 100
-        this.WIDTH_B    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.WIDTH, 2);   // 2 - 150
-        this.WIDTH_C    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.WIDTH, 4);   // 4 - 250
+        // GRAPHICAL VARIABLES
+        // ############################################################
+        // ANCHOR   - Double
+        this.ANCHOR_TWO = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.ANCHOR, 3);  // 3 -> 20
+        this.ANCHOR_ONE = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.ANCHOR, 1);  // 1 -> 10
+        // ############################################################
+        // SPACING  - Double
+        this.SPACING    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.SPACING, 0); // 0 -> 10
+        // ############################################################
+        // PADDING  - Double
+        this.PADDING    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.PADDING, 1); // 1 -> 10
+        // ############################################################
+        // WIDTH    - Double - 100.0 150.0 250.0 270.0 300.0 570.0 600.0
+        this.WIDTH_A    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.WIDTH, 1);   // 1 -> 100
+        this.WIDTH_B    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.WIDTH, 2);   // 2 -> 150
+        this.WIDTH_C    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.WIDTH, 4);   // 4 -> 250
         // this.WIDTH_D = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.WIDTH, 5);   // 5 - 300
-        this.WIDTH_E    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.WIDTH, 5);   // 5 - 300
+        this.WIDTH_E    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.WIDTH, 5);   // 5 -> 300
         // this.WIDTH_F = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.WIDTH, 7);   // 7 - 600
-        this.WIDTH_G    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.WIDTH, 7);   // 7 - 600
-
-        // 30.0 60.0 100.0 180.0 200.0 380.0
-        this.HEIGHT_A   = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.HEIGHT, 2);  // 2 - 30
-        this.HEIGHT_B   = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.HEIGHT, 6);  // 6 - 50
-        this.HEIGHT_C   = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.HEIGHT, 7);  // 7 - 100
+        this.WIDTH_G    = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.WIDTH, 7);   // 7 -> 600
+        // ############################################################
+        // HEIGHT   - Double - 30.0 60.0 100.0 180.0 200.0 380.0
+        this.HEIGHT_A   = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.HEIGHT, 2);  // 2 -> 30
+        this.HEIGHT_B   = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.HEIGHT, 6);  // 6 -> 50
+        this.HEIGHT_C   = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.HEIGHT, 7);  // 7 -> 100
         // this.HEIGHT_D = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.HEIGHT, 7);  // 7 - 100
-        this.HEIGHT_E   = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.HEIGHT, 8);  // 8 - 200
-        this.HEIGHT_F   = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.HEIGHT, 9);  // 9 - 400
-
+        this.HEIGHT_E   = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.HEIGHT, 8);  // 8 -> 200
+        this.HEIGHT_F   = SystemInfoManager.GET_SYSTEM_VALUE_DOUBLE(global.UISPACING.HEIGHT, 9);  // 9 -> 400
+        // ############################################################
+        // STYLING  - String
         this.STYLE_FILE = SystemInfoManager.GET_SYSTEM_VALUE_STRING(global.BASICVALUESSTRING.STYLE, 0);     // 0 - /CSS_Styles.css
         this.STYLE_A    = SystemInfoManager.GET_SYSTEM_VALUE_STRING(global.BASICVALUESSTRING.STYLE, 11);    // 11 - Schedule_UI_Base
         this.STYLE_B    = SystemInfoManager.GET_SYSTEM_VALUE_STRING(global.BASICVALUESSTRING.STYLE, 12);    // 12 - Schedule_UI_MainInputs
         this.STYLE_C    = SystemInfoManager.GET_SYSTEM_VALUE_STRING(global.BASICVALUESSTRING.STYLE, 13);    // 13 - Schedule_UI_IndividualInput
         this.STYLE_D    = SystemInfoManager.GET_SYSTEM_VALUE_STRING(global.BASICVALUESSTRING.STYLE, 15);    // 15 - Schedule_UI_ComboBox
         this.STYLE_E    = SystemInfoManager.GET_SYSTEM_VALUE_STRING(global.BASICVALUESSTRING.STYLE, 1);     // 1 - default-label
-        // ############################################################
-    
-
-
-
-
-        // user Inputs for the schedule calculation
-        // ############################################################
-        // linked list of current user inputed people they want to include in the schedule(s) - used to update the schedule calculator
-        this.SCHEDULE_IDS       = new LinkedList<>();
-        // ammount fo schedules the user wants displayed
-        this.SCHEDULE_LIST      = this.maxListAmmount;
-        // String[] containg all user selected days
-        this.SCHEDULE_DAYS      = new InputWeek();
-        // holds a list of prefered times input by the user - max 4
-        this.SCHEDULE_TIMES     = new LinkedList<>();
         // ############################################################
 
     } // PROG_UI_B_SchedulePeopleScene(Stage stage)
@@ -317,12 +322,22 @@ public class SceneScheduling {
      */
     public void changetoSchedulingScene() {
 
-        // fires the reset people button to ensure an up to date list of people in the file is always loaded in
-        this.ButtonResetPeople.fire();
 
+        // RESET INPUT UI
+        // ############################################################
+        // RESET PEOPLE - retrieves an updated file list and resets all selected people to the default UI position
+        this.ButtonResetPeople.fire();
+        // ############################################################
+
+        // RESET OUTPUT UI
+        // ############################################################
         // fires to ensure the schdeule output manager always has the up to date list of json file info
         this.ScheduleOutputManager.RetrieveUpdateFromFile();
+        // ############################################################
 
+
+        // SCENE CHANGE EFFECTS AND STAGE SET
+        // ############################################################
         // unfades nodes
         this.UnfadeMenuNodes.play();
 
@@ -339,7 +354,12 @@ public class SceneScheduling {
 
         // Shows the change
         this.ApplicationStage.show();
+        // ############################################################
 
+
+
+
+        
         // System Message
         // ############################################################
         // 5 - SUCCESS | 20 - SCENE_CREATE_Schedule | 8 - SYSTEM-SetScenes | 14 - Scene Switch to Scheduling page
@@ -436,6 +456,8 @@ public class SceneScheduling {
 
 
 
+
+
         // System Message
         // ############################################################
         // 5 - SUCCESS | 20 - SCENE_CREATE_Schedule | 5 - SYSTEM-CreateScenes | 15 - Scene created and set
@@ -466,27 +488,30 @@ public class SceneScheduling {
      */
     private void LogicSetUpInputPeople() {
 
+        // Read the Json file to ensure data is up to date whenever this scene is loaded
         this.FileUserInfo = SCHEDULER_FILES.readJson_FullPref();
 
-        // System Message
-        // ############################################################
-        // 5 - SUCCESS | 19 - SCENE_CREATE_MainMenu | 10 - SYSTEM-FileAccess | 4 - try/catch File access Successful
-        SystemInfoManager.GET_SYSTEM_MESSAGE(5,19,10,4);
-        // ############################################################
-
+        // Contains a string of the ID and name for each preference in the file list
         this.ComboBoxPeopleScheduleList     = new String[FileUserInfo.size()];
+        // contains the id relative to the position in ComboBoxPeopleScheduleList
         this.ComboBoxPeopleScheduleListIDs  = new int[ComboBoxPeopleScheduleList.length];
 
+
+        // Format and populate PeopleSchedule arrays
         String formatID;
         String formatName;
 
         for (int Pos = 0; Pos < ComboBoxPeopleScheduleList.length; Pos++) {
-            formatID = String.format("|ID: %-" + this.LENGTH_ID + "d |", FileUserInfo.get(Pos).GetIdent());
-            formatName = String.format("|Name: %-" + this.LENGTH_NAME + "s |", FileUserInfo.get(Pos).GetName());
-            // combines string and sets it to array
-            this.ComboBoxPeopleScheduleList[Pos] = formatID + formatName; // Holds formatted string for combobox
-            this.ComboBoxPeopleScheduleListIDs[Pos] = FileUserInfo.get(Pos).GetIdent(); // holds id of employees at relative position
-        }
+
+            formatID    = String.format("|ID: %-" + this.LENGTH_ID + "d |", FileUserInfo.get(Pos).GetIdent());
+            formatName  = String.format("|Name: %-" + this.LENGTH_NAME + "s |", FileUserInfo.get(Pos).GetName());
+            
+            // combines both formatted name and ID to a single string and ads it to the list array
+            this.ComboBoxPeopleScheduleList[Pos] = formatID + formatName;
+            // add the relevant id to the same position in the id list array
+            this.ComboBoxPeopleScheduleListIDs[Pos] = FileUserInfo.get(Pos).GetIdent();
+
+        } // for (int Pos = 0; Pos < ComboBoxPeopleScheduleList.length; Pos++) {
 
         // add list to combobox
         this.Selectable_PersonList.getItems().addAll(this.ComboBoxPeopleScheduleList);
@@ -498,6 +523,16 @@ public class SceneScheduling {
             System.out.println(ComboBoxPeopleSelectedPosition);
         });
 
+
+
+
+
+        // System Message
+        // ############################################################
+        // 5 - SUCCESS | 19 - SCENE_CREATE_MainMenu | 10 - SYSTEM-FileAccess | 4 - try/catch File access Successful
+        SystemInfoManager.GET_SYSTEM_MESSAGE(5,19,10,4);
+        // ############################################################
+
     } // LogicSetUpInputPeople()
 
 
@@ -507,8 +542,7 @@ public class SceneScheduling {
      * Description: Sets up the internal logic for the list value selection
      */
     private void LogicSetUpListNumber() {
-        // Textfield setup functions
-        // ############################################################
+
         this.userInput_listAmmount.setPromptText("Enter List Ammount");
         this.userInput_listAmmount.setTextFormatter(new TextFormatter<>(change -> {
             
@@ -522,9 +556,8 @@ public class SceneScheduling {
 
             // test if the text is a valid int within a valid range
             try {
-
                 int intValue = Integer.parseInt(TextInput);
-                
+            
                 if (intValue >= 0 && intValue < this.maxListAmmount) {
                     return change;
                 }
@@ -536,7 +569,7 @@ public class SceneScheduling {
             return null;
 
         }));
-        // ############################################################
+
     } // LogicSetUpListNumber()
 
 
@@ -591,15 +624,15 @@ public class SceneScheduling {
 
         // Add all Nodes
         // ############################################################
-        this.VBoxUI_INPUT.getChildren().addAll(
+        this.VBoxUI_INPT.getChildren().addAll(
             // people Input
-            VBoxUI_People,
+            VBoxUI_Empl,
 
             // List number
             VBoxUI_List,
 
             // day preference
-            VBoxUI_WeekDay,
+            VBoxUI_Days,
 
             // time input
             VBoxUI_Time,
@@ -608,7 +641,7 @@ public class SceneScheduling {
             ButtonResetAll,
 
             // Calculate schedule
-            VBoxUI_Calculation
+            VBoxUI_Calc
 
         );
         // ############################################################
@@ -616,7 +649,7 @@ public class SceneScheduling {
         
         // sets the UI Input within the scrllPane and adjusts preferences
         // ############################################################
-        this.ScrollPaneHolderUIInput = new ScrollPane(this.VBoxUI_INPUT);
+        this.ScrollPaneHolderUIInput = new ScrollPane(this.VBoxUI_INPT);
         
         // sets default interface dimensions
         this.ScrollPaneHolderUIInput.setPrefWidth((ManageScenes.WindowWidth / 2) - 80.0);
@@ -690,10 +723,10 @@ public class SceneScheduling {
 
         // Add all to the primary Node
         // ############################################################
-        // Primary Node output
-        Output_InputPeople  .getChildren().addAll(Label_addedPeople, ScrollAddedPeople); // AddedPeople
         // Primary Node Input
         Input_InputPeople   .getChildren().addAll(Label_inputPeople, Selectable_PersonList, this.ButtonInputPeople, this.ButtonRemoveLastPerson);
+        // Primary Node output
+        Output_InputPeople  .getChildren().addAll(Label_addedPeople, ScrollAddedPeople); // AddedPeople
         // Primary Node
         Primary_InputPeople .getChildren().addAll(Input_InputPeople, Output_InputPeople);
         // ############################################################
@@ -703,9 +736,9 @@ public class SceneScheduling {
         Secondary_InputPeople.getChildren().addAll(this.ButtonResetPeople);
         // ############################################################
 
-        // ADD primary and secondary nodes to the UI Holder VBoxUI_People
+        // ADD primary and secondary nodes to the UI Holder VBoxUI_Empl
         // ############################################################
-        this.VBoxUI_People.getChildren().addAll(Primary_InputPeople, Secondary_InputPeople);
+        this.VBoxUI_Empl.getChildren().addAll(Primary_InputPeople, Secondary_InputPeople);
         // ###########################################################
 
     } // InputPeople()
@@ -763,10 +796,10 @@ public class SceneScheduling {
 
         // Add all to the primary node
         // ############################################################
-        // Secondary Node - output
-        Output_InputList    .getChildren().addAll(Label_AmmountOutput, Label_OutputNumber);
         // secondary Node - Input
         Input_InputList     .getChildren().addAll(Label_inputNumber, userInput_listAmmount, this.ButtonInputList);
+        // Secondary Node - output
+        Output_InputList    .getChildren().addAll(Label_AmmountOutput, Label_OutputNumber);
         // Primary Node
         Primary_InputList   .getChildren().addAll(Input_InputList, Output_InputList);
         // ############################################################
@@ -836,10 +869,10 @@ public class SceneScheduling {
 
         // Add all to the primary node
         // ############################################################
-        // Primary Node Output
-        Output_InputDay .getChildren().addAll(Label_OutputDay, OutputDays);
-        // Primary Node Input
+        // Secondary Node Input
         Input_InputDay  .getChildren().addAll(Label_inputDay, userInput_SelectDays, this.ButtonInputWeekDay);
+        // Secondary Node Output
+        Output_InputDay .getChildren().addAll(Label_OutputDay, OutputDays);
         // Primary Node
         Primary_InputDay.getChildren().addAll(Input_InputDay, Output_InputDay);
         // ############################################################
@@ -849,9 +882,9 @@ public class SceneScheduling {
         Secondary_InputDay.getChildren().addAll(ButtonResetWeekDay);
         // ############################################################
         
-        // Input all into UI Day Input this.VBoxUI_WeekDay.
+        // Input all into UI Day Input this.VBoxUI_Days.
         // ############################################################
-        this.VBoxUI_WeekDay.getChildren().addAll(Primary_InputDay, Secondary_InputDay);
+        this.VBoxUI_Days.getChildren().addAll(Primary_InputDay, Secondary_InputDay);
         // ############################################################
 
     } // InputDayPreference()
@@ -927,7 +960,7 @@ public class SceneScheduling {
 
         // input all into the schedule UI
         // ############################################################
-        this.VBoxUI_Calculation.getChildren().addAll(CalculateButtons);
+        this.VBoxUI_Calc.getChildren().addAll(CalculateButtons);
         // ############################################################
 
     } // CalculateSchedule()
@@ -945,7 +978,7 @@ public class SceneScheduling {
         // ScrollPane - holds the Vbox containing all added schedules 
         // ############################################################
         this.ScrollPaneHolderUIOutput = new ScrollPane();
-        this.ScrollPaneHolderUIOutput.setContent(VBOXUI_OUTPUT);
+        this.ScrollPaneHolderUIOutput.setContent(VBOXUI_OTPT);
         this.ScrollPaneHolderUIOutput.setFitToWidth(true);
         this.ScrollPaneHolderUIOutput.setFitToHeight(true);
 
@@ -974,7 +1007,7 @@ public class SceneScheduling {
 
         // ScheduleOutputManagerr - the output manager object that manages any visual output of schedule creation
         // ManageScheduleOutput(VBox Output_Node, double SPACING, ObservableList<DataCompleteSchedule> Schedule);
-        this.ScheduleOutputManager = new ManageScheduleOutput(VBOXUI_OUTPUT, SPACING, Schedules);
+        this.ScheduleOutputManager = new ManageScheduleOutput(VBOXUI_OTPT, SPACING, Schedules);
 
         // Listener that detects any schedule addition to the Schedules observable list
         Schedules.addListener((ListChangeListener<DataCompleteSchedule>) change -> {
@@ -1097,65 +1130,66 @@ public class SceneScheduling {
      */
     private void NodeCreation() {
 
-        // Contains All UI Input for selecting People
+        // EMPLOYEE SELECTION UI
         // ############################################################
-        this.VBoxUI_People = new VBox(this.SPACING);
-        this.VBoxUI_People.getStyleClass().add(this.STYLE_B);
-        this.VBoxUI_People.setMinSize(this.WIDTH_G, (HEIGHT_E - 20.0) );
-        this.VBoxUI_People.setMaxSize(this.WIDTH_G, (HEIGHT_E - 20.0));
-        this.VBoxUI_People.setPadding(new Insets(this.PADDING));
+        this.VBoxUI_Empl = new VBox(this.SPACING);
+        this.VBoxUI_Empl.getStyleClass().add(this.STYLE_B);
+        this.VBoxUI_Empl.setMinSize(this.WIDTH_G, (this.HEIGHT_E - 20.0));
+        this.VBoxUI_Empl.setMaxSize(this.WIDTH_G, (this.HEIGHT_E - 20.0));
+        this.VBoxUI_Empl.setPadding(new Insets(this.PADDING));
         // ############################################################
 
-        // Contains all UI Inputs for selected the schedule List ammount
+        // SCHEDULE LIST UI
         // ############################################################
         this.VBoxUI_List = new VBox(this.SPACING);
         this.VBoxUI_List.getStyleClass().add(this.STYLE_B);
-        this.VBoxUI_List.setMinSize(this.WIDTH_G, (HEIGHT_E - 20.0));
-        this.VBoxUI_List.setMaxSize(this.WIDTH_G, (HEIGHT_E - 20.0));
+        this.VBoxUI_List.setMinSize(this.WIDTH_G, (this.HEIGHT_E - 20.0));
+        this.VBoxUI_List.setMaxSize(this.WIDTH_G, (this.HEIGHT_E - 20.0));
         this.VBoxUI_List.setPadding(new Insets(this.PADDING));
         // ############################################################
 
-        // Contains all UI inputs for selecting days for the schedule
+        // DAY SELECTION UI
         // ############################################################
-        this.VBoxUI_WeekDay = new VBox(this.SPACING);
-        this.VBoxUI_WeekDay.getStyleClass().add(this.STYLE_B);
-        this.VBoxUI_WeekDay.setMinSize(this.WIDTH_G, (HEIGHT_E - 20.0));
-        this.VBoxUI_WeekDay.setMaxSize(this.WIDTH_G, (HEIGHT_E - 20.0));
-        this.VBoxUI_WeekDay.setPadding(new Insets(this.PADDING));
+        this.VBoxUI_Days = new VBox(this.SPACING); 
+        this.VBoxUI_Days.getStyleClass().add(this.STYLE_B);
+        this.VBoxUI_Days.setMinSize(this.WIDTH_G, (this.HEIGHT_E - 20.0));
+        this.VBoxUI_Days.setMaxSize(this.WIDTH_G, (this.HEIGHT_E - 20.0));
+        this.VBoxUI_Days.setPadding(new Insets(this.PADDING));
         // ############################################################
 
-        // Contains all UI nodes for selecting times for the scheudle
+        // TIME SELECTION UI
         // ############################################################
         this.VBoxUI_Time = new VBox(this.SPACING);
         this.VBoxUI_Time.getStyleClass().add(this.STYLE_B);
-        this.VBoxUI_Time.setMinSize(this.WIDTH_G, (this.HEIGHT_F - 20.0) );
+        this.VBoxUI_Time.setMinSize(this.WIDTH_G, (this.HEIGHT_F - 20.0));
         this.VBoxUI_Time.setMaxSize(this.WIDTH_G, (this.HEIGHT_F - 20.0));
         this.VBoxUI_Time.setPadding(new Insets(this.PADDING));
         // ############################################################
 
-        // Contains all UI nodes for calculating the schedule
+        // SCHEDULE CALCULATION UI
         // ############################################################
-        this.VBoxUI_Calculation = new VBox(this.SPACING);
-        this.VBoxUI_Calculation.getStyleClass().add(this.STYLE_B);
-        this.VBoxUI_Calculation.setMinSize(this.WIDTH_G, this.HEIGHT_B);
-        this.VBoxUI_Calculation.setMaxSize(this.WIDTH_G, this.HEIGHT_B);
-        this.VBoxUI_Calculation.setPadding(new Insets(this.PADDING));
-        // ############################################################
-
-        // Contains All UI Input nodes and elements
-        // ############################################################
-        this.VBoxUI_INPUT = new VBox(this.SPACING);
-        this.VBoxUI_INPUT.getStyleClass().add(this.STYLE_A);
-        //this.VBoxUI_INPUT.setMinSize(this.WIDTH_G, 1200.0);
-        this.VBoxUI_INPUT.setPadding(new Insets(this.PADDING));
+        this.VBoxUI_Calc = new VBox(this.SPACING);
+        this.VBoxUI_Calc.getStyleClass().add(this.STYLE_B);
+        this.VBoxUI_Calc.setMinSize(this.WIDTH_G, this.HEIGHT_B);
+        this.VBoxUI_Calc.setMaxSize(this.WIDTH_G, this.HEIGHT_B);
+        this.VBoxUI_Calc.setPadding(new Insets(this.PADDING));
         // ############################################################
 
-        // Contains all schedule nodes
+        // INPUT UI
         // ############################################################
-        this.VBOXUI_OUTPUT = new VBox(this.SPACING);
-        this.VBOXUI_OUTPUT.getStyleClass().add(this.STYLE_A);
-        this.VBOXUI_OUTPUT.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-        this.VBOXUI_OUTPUT.setPadding(new Insets(this.PADDING));
+        this.VBoxUI_INPT = new VBox(this.SPACING);
+        this.VBoxUI_INPT.getStyleClass().add(this.STYLE_A);
+        // this.VBoxUI_INPT.setMinSize(this.WIDTH_G, 1200.0);
+        // this.VBoxUI_INPT.setMaxSize(this.WIDTH_G, 1200.0);
+        this.VBoxUI_INPT.setPadding(new Insets(this.PADDING));
+        // ############################################################
+
+        // OUTPUT UI
+        // ############################################################
+        this.VBOXUI_OTPT = new VBox(this.SPACING);
+        this.VBOXUI_OTPT.getStyleClass().add(this.STYLE_A);
+        this.VBOXUI_OTPT.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+        this.VBOXUI_OTPT.setPadding(new Insets(this.PADDING));
         // ############################################################
 
     } //NodeCreation()
@@ -1622,15 +1656,15 @@ public class SceneScheduling {
             this.Schedules.clear();
 
 
-            for (Node node : VBOXUI_OUTPUT.getChildren()) {
+            for (Node node : VBOXUI_OTPT.getChildren()) {
                 if (node instanceof HBox hbox) {
                     hbox.getChildren().clear();
                 }
             }
 
-            VBOXUI_OUTPUT.getChildren().clear();
+            VBOXUI_OTPT.getChildren().clear();
 
-            if (VBOXUI_OUTPUT != null) {
+            if (VBOXUI_OTPT != null) {
                 System.out.println("Output: yes");
             } else {
                 System.out.println("Output: no");

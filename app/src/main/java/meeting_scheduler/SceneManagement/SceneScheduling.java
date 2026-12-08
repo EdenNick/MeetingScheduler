@@ -124,49 +124,49 @@ public class SceneScheduling {
 
     // Data manager Objects
     // ############################################################
-    private final ManageScheduleCalculation SCHEDULER_CALCULATOR;   // CALCULATE
-    private       ManageDayTime             SCHEDULER_TIME;         // TIME INPUT
-    private final ManageJsonFile            SCHEDULER_FILES;        // FILE ACCESS
+    private final   ManageScheduleCalculation SCHEDULER_CALCULATOR;   // CALCULATE
+    private         ManageDayTime             SCHEDULER_TIME;         // TIME INPUT
+    private final   ManageJsonFile            SCHEDULER_FILES;        // FILE ACCESS
     // ############################################################
     
     // EMPLOYEE SELECTION VALUES
     // ############################################################
     // INPUT
-    private String[]            ComboBoxPeopleScheduleList;     // contains the strings used to add to the combobox
-    private int[]               ComboBoxPeopleScheduleListIDs;  // contains the id of each employee relative to the position in ComboBoxPeopleScheduleList
-    private ComboBox<String>    Selectable_PersonList;          // Contains the list of all people that can be added to the schedule
-    private int                 ComboBoxPeopleSelectedPosition; // used to hold the specific user selected value in the combobox
+    private         String[]            ComboBoxPeopleScheduleList;     // contains the strings used to add to the combobox
+    private         int[]               ComboBoxPeopleScheduleListIDs;  // contains the id of each employee relative to the position in ComboBoxPeopleScheduleList
+    private         ComboBox<String>    Selectable_PersonList;          // Contains the list of all people that can be added to the schedule
+    private         int                 ComboBoxPeopleSelectedPosition; // used to hold the specific user selected value in the combobox
     // OUTPUT
-    private ScrollPane          ScrollAddedPeople;              // holds the flowpane of scheduledpeople so it can be scrolled
-    private FlowPane            AddedPeople;                    // list of people the user selected to schedule
-    private LinkedList<String>  SCHEDULE_IDS;                   // IN USE IGNORE WARNING - list of selected ids the user wants scheduled
+    private         ScrollPane          ScrollAddedPeople;              // holds the flowpane of scheduledpeople so it can be scrolled
+    private         FlowPane            AddedPeople;                    // list of people the user selected to schedule
+    private final   LinkedList<String>  SCHEDULE_IDS;                   // IN USE IGNORE WARNING - list of selected ids the user wants scheduled
     // ############################################################
 
     // SCHEDULE LIST LENGTH VALUES
     // ############################################################
     // INPUT
-    private TextField           userInput_listAmmount;          // user input for list ammount
+    private         TextField           userInput_listAmmount;          // user input for list ammount
     // OUTPUT
-    private Label               Label_OutputNumber;             // label containing the selected list ammount for visual display
-    private int                 SCHEDULE_LIST;                  // int ammount stored for actual calculations
+    private         Label               Label_OutputNumber;             // label containing the selected list ammount for visual display
+    private         int                 SCHEDULE_LIST;                  // int ammount stored for actual calculations
     // ############################################################
 
     // WEEKDAY SELECTION VARIABLES
     // ############################################################
     // INPUT
-    private ComboBox<String>    userInput_SelectDays;           // combobox for the user to select which days they want to scheudle on
-    private FlowPane            OutputDays;                     // flowpane ontains the input days the user wants selected
+    private         ComboBox<String>    userInput_SelectDays;           // combobox for the user to select which days they want to scheudle on
+    private         FlowPane            OutputDays;                     // flowpane ontains the input days the user wants selected
     // OUTPUT
-    private InputWeek           SCHEDULE_DAYS;                  // holds the selected days to be used in the schedule calculations
-    private Text                WeekDayOutputText = new Text(); // Output display text of user selection
+    private final   InputWeek           SCHEDULE_DAYS;                  // holds the selected days to be used in the schedule calculations
+    private         Text                WeekDayOutputText = new Text(); // Output display text of user selection
     // ############################################################
 
     // TIME INPUT VARIABLES
     // ############################################################
     // INPUT
-    private FlowPane                    FlowPane_VBoxDisplay;   // dispalys time inputs
+    private         FlowPane                    FlowPane_VBoxDisplay;   // dispalys time inputs
     // OUTPUT
-    private LinkedList<PreferenceTime>  SCHEDULE_TIMES;         // IN USE IGNORE WARNING - List of prefered times for an individual
+    private final   LinkedList<PreferenceTime>  SCHEDULE_TIMES;         // IN USE IGNORE WARNING - List of prefered times for an individual
     // ############################################################
 
     // Calculated Schedules
@@ -1510,6 +1510,7 @@ public class SceneScheduling {
                 // scheduler is updated with the new list of selected days
                 SCHEDULER_CALCULATOR.SetPreference_Weekdays(this.SCHEDULE_DAYS.GetWeekArray());
 
+                // TODO: remove later
                 for (int Pos = 0; Pos < this.SCHEDULE_DAYS.GetWeekArray().length; Pos++) {
                     System.out.println("days" + this.SCHEDULE_DAYS.GetWeekArray()[Pos]);
                 }

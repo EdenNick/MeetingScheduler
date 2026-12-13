@@ -234,9 +234,10 @@ public class SceneInstructions {
 
         // Return Home Button
         // ############################################################
-        ButtonReturnToMenu = new Button("Return Home");
-        ButtonReturnToMenu.setOnAction(this.EventReturnHome);
-        ButtonReturnToMenu.setPrefSize(this.WIDTH_ONE, this.HEIGHT_ONE);
+        this.ButtonReturnToMenu = new Button("Return Home");
+        this.ButtonReturnToMenu.setId(DataSceneIDs.INST_BUTN_MENU);
+        this.ButtonReturnToMenu.setOnAction(this.EventReturnHome);
+        this.ButtonReturnToMenu.setPrefSize(this.WIDTH_ONE, this.HEIGHT_ONE);
         // ############################################################
 
     } // ButtonCreation()

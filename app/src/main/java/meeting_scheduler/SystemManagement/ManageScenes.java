@@ -21,7 +21,8 @@ public class ManageScenes {
     // Class Variables
     // ############################################################
     // Stage
-    private final Stage ApplicationStage;
+    private final           Stage ApplicationStage;
+    //private         static  Stage TestStage;
     // Scenes
     private final SceneMainMenu     MainMenu;
     private final SceneDataCard     DataCard;
@@ -42,6 +43,8 @@ public class ManageScenes {
         // Set local reference to the application stage for use within the class.
         this.ApplicationStage = stage;
 
+        //ManageScenes.TestStage = stage;
+
         // Initialize all scenes used by the app, they all must share the same stage in order to be changes to be caried out
         MainMenu    = new SceneMainMenu(ApplicationStage);
         DataCard    = new SceneDataCard(ApplicationStage);
@@ -56,7 +59,14 @@ public class ManageScenes {
 
 
 
-
+    // /**
+    //  * GetStage();
+    //  * Description: returns the application stage as a final object, used primarily for unit testing
+    //  * @return
+    //  */
+    // public static Stage GetStage() {
+    //     return ManageScenes.TestStage;
+    // } // GetStage()
 
 
 

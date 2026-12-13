@@ -574,6 +574,7 @@ public class SceneDataCard {
         // Return Home Button
         // ############################################################
         this.buttonReturn = new Button("Return Home");
+        this.buttonReturn.setId(DataSceneIDs.DATA_BUTN_MENU);
         this.buttonReturn.addEventHandler(ActionEvent.ACTION, this.EVENT_RETURNHOME);
         this.buttonReturn.addEventHandler(ActionEvent.ACTION, this.EVENT_RESETTIMEPREF);
         this.buttonReturn.setPrefSize(this.WIDTH_THREE, this.HEIGHT_THREE);
@@ -582,6 +583,7 @@ public class SceneDataCard {
         // Add Info Button
         // ############################################################
         this.buttonAddPref = new Button("Add Info");
+        this.buttonAddPref.setId(DataSceneIDs.DATA_BUTN_ADDP);
         this.buttonAddPref.setOnAction(this.EVENT_ADDINFO);
         this.buttonAddPref.setPrefSize(this.WIDTH_THREE, this.HEIGHT_THREE);
         // ############################################################
@@ -589,6 +591,7 @@ public class SceneDataCard {
         // Submit UserInfo
         // ############################################################
         this.buttonSubmitPref = new Button("Submit Info");
+        this.buttonSubmitPref.setId(DataSceneIDs.DATA_BUTN_SUBP);
         this.buttonSubmitPref.setOnAction(this.EVENT_SUBMITINFO);
         this.buttonSubmitPref.setPrefSize(this.WIDTH_THREE, this.HEIGHT_THREE);
         // ############################################################
@@ -596,6 +599,7 @@ public class SceneDataCard {
         // reset usertimeinput
         // ############################################################
         this.buttonResetPref = new Button("Reset added time preferences");
+        this.buttonResetPref.setId(DataSceneIDs.DATA_BUTN_RESP);
         this.buttonResetPref.setOnAction(this.EVENT_RESETTIMEPREF);
         this.buttonResetPref.setPrefSize(this.WIDTH_THREE, this.HEIGHT_THREE);
         // ############################################################

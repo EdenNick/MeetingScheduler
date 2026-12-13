@@ -1698,6 +1698,7 @@ public class SceneScheduling {
         // Return Home Button
         // ############################################################
         this.ButtonReturnMenu = new Button("Return Home");
+        this.ButtonReturnMenu.setId(DataSceneIDs.SCHD_BUTN_MENU);
         this.ButtonReturnMenu.setOnAction(this.EVENT_RETURN_HOME);
         this.ButtonReturnMenu.setPrefSize(this.WIDTH_B, this.HEIGHT_A);
         // ############################################################
@@ -1705,6 +1706,7 @@ public class SceneScheduling {
         // People to schedule reset button
         // ############################################################
         this.ButtonResetPeople = new Button("Reset people to schedule");
+        this.ButtonResetPeople.setId(DataSceneIDs.SCHD_BUTN_RSTP);
         this.ButtonResetPeople.setOnAction(this.EVENT_RESET_PEOPLE);
         this.ButtonResetPeople.setPrefSize(this.WIDTH_B, this.HEIGHT_A);
         // ############################################################
@@ -1712,13 +1714,15 @@ public class SceneScheduling {
         // Add people to schedule Button
         // ############################################################
         this.ButtonInputPeople = new Button("Input Selected Person");
+        this.ButtonInputPeople.setId(DataSceneIDs.SCHD_BUTN_ADDP);
         this.ButtonInputPeople.setOnAction(EVENT_ADD_PEOPLE);
         this.ButtonInputPeople.setPrefSize(this.WIDTH_B, this.HEIGHT_A);
         // ############################################################
 
-        // People to schedule reset button
+        // Remove last person Button
         // ############################################################
         this.ButtonRemoveLastPerson = new Button("Remove last person");
+        this.ButtonRemoveLastPerson.setId(DataSceneIDs.SCHD_BUTN_RMVP);
         this.ButtonRemoveLastPerson.setOnAction(EVENT_REMOVE_PERSON);
         this.ButtonRemoveLastPerson.setPrefSize(this.WIDTH_B, this.HEIGHT_A);
         // ############################################################
@@ -1726,6 +1730,7 @@ public class SceneScheduling {
         // number of lists reset button
         // ############################################################
         this.ButtonResetList = new Button("Reset number of lists");
+        this.ButtonResetList.setId(DataSceneIDs.SCHD_BUTN_RSTL);
         this.ButtonResetList.setOnAction(EVENT_RESET_List);
         this.ButtonResetList.setPrefSize(this.WIDTH_B, this.HEIGHT_A);
         // ############################################################
@@ -1733,6 +1738,7 @@ public class SceneScheduling {
         // Input number of schedule lists to display
         // ############################################################
         this.ButtonInputList = new Button("Input Selected Ammount");
+        this.ButtonInputList.setId(DataSceneIDs.SCHD_BUTN_ADDL);
         this.ButtonInputList.setOnAction(this.EVENT_ADD_LIST);
         this.ButtonInputList.setPrefSize(this.WIDTH_B, this.HEIGHT_A);
         // ############################################################
@@ -1740,6 +1746,7 @@ public class SceneScheduling {
         // Reset number of days to schedule
         // ############################################################
         this.ButtonResetWeekDay = new Button("Reset days to schedule");
+        this.ButtonResetWeekDay.setId(DataSceneIDs.SCHD_BUTN_RSTD);
         this.ButtonResetWeekDay.setOnAction(EVENT_RESET_days);
         this.ButtonResetWeekDay.setPrefSize(this.WIDTH_B, this.HEIGHT_A);
         // ############################################################
@@ -1747,6 +1754,7 @@ public class SceneScheduling {
         // Input selected day
         // ############################################################
         this.ButtonInputWeekDay = new Button("Input Selected Day");
+        this.ButtonInputWeekDay.setId(DataSceneIDs.SCHD_BUTN_ADDD);
         this.ButtonInputWeekDay.setOnAction(this.EVENT_ADD_DAYS);
         this.ButtonInputWeekDay.setPrefSize(this.WIDTH_B, this.HEIGHT_A);
         // ############################################################
@@ -1754,6 +1762,7 @@ public class SceneScheduling {
         // Reset specific input times
         // ############################################################
         this.ButtonResetTime = new Button("Reset time input");
+        this.ButtonResetTime.setId(DataSceneIDs.SCHD_BUTN_RSTT);
         this.ButtonResetTime.setOnAction(EVENT_RESET_Times);
         this.ButtonResetTime.setPrefSize(this.WIDTH_B, this.HEIGHT_A);
         // ############################################################
@@ -1761,6 +1770,7 @@ public class SceneScheduling {
         // Add Time info
         // ############################################################
         this.ButtonInputTime = new Button("Add Info");
+        this.ButtonInputTime.setId(DataSceneIDs.SCHD_BUTN_ADDT);
         this.ButtonInputTime.setOnAction(EVENT_ADD_TIME);
         this.ButtonInputTime.setPrefSize(this.WIDTH_B, this.HEIGHT_A);
         // ############################################################
@@ -1768,6 +1778,7 @@ public class SceneScheduling {
         // Reset all preferences
         // ############################################################
         this.ButtonResetAll = new Button("Reseting all Preferences");
+        this.ButtonResetAll.setId(DataSceneIDs.SCHD_BUTN_RSTA);
         this.ButtonResetAll.addEventHandler(ActionEvent.ACTION, EVENT_RESET_PEOPLE);
         this.ButtonResetAll.addEventHandler(ActionEvent.ACTION, EVENT_RESET_List);
         this.ButtonResetAll.addEventHandler(ActionEvent.ACTION, EVENT_RESET_days);
@@ -1778,6 +1789,7 @@ public class SceneScheduling {
         // Calculate Schedule
         // ############################################################
         this.ButtonCalculateSchedule = new Button("Calculate Schedule");
+        this.ButtonCalculateSchedule.setId(DataSceneIDs.SCHD_BUTN_CLCS);
         this.ButtonCalculateSchedule.setOnAction(EVENT_CALCULATE);
         this.ButtonCalculateSchedule.setPrefSize(this.WIDTH_B, this.HEIGHT_A);
         // ############################################################
@@ -1785,6 +1797,7 @@ public class SceneScheduling {
         // Clear Schedule
         // ############################################################
         this.ButtonClearSchedule = new Button("Clear Schedule list");
+        this.ButtonClearSchedule.setId(DataSceneIDs.SCHD_BUTN_CLRS);
         this.ButtonClearSchedule.setOnAction(EVENT_CLEAR_SCHEDULE);
         this.ButtonClearSchedule.setPrefSize(this.WIDTH_B, this.HEIGHT_A);
         // ############################################################

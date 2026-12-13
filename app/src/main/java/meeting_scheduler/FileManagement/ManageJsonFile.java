@@ -8,6 +8,7 @@ package meeting_scheduler.FileManagement;
 import java.io.File;
 import java.io.IOException;
 import java.util.LinkedList;
+
 import meeting_scheduler.DataHolder.PreferenceFull;
 import meeting_scheduler.SystemInfoManager;
 // ############################################################
@@ -60,7 +61,7 @@ public class ManageJsonFile {
                 // System Message
                 // ############################################################
                 // 5 - SUCCESS | 24 - MANAGEFILE_JsonManager | 10 - SYSTEM-FileAccess | 4 - try/catch File access successful
-                SystemInfoManager.GET_SYSTEM_MESSAGE(1,1,10,4);
+                SystemInfoManager.GET_SYSTEM_MESSAGE(5,24,10,4);
                 // ############################################################
             }
 
@@ -68,8 +69,8 @@ public class ManageJsonFile {
 
             // System Message
             // ############################################################
-            // 6 - FAILURE | 24 - MANAGEFILE_JsonManager | 10 - SYSTEM-FileAccess | 4 - try/catch File access failure
-            SystemInfoManager.GET_SYSTEM_MESSAGE(1,1,10,5);
+            // 6 - FAILURE | 24 - MANAGEFILE_JsonManager | 10 - SYSTEM-FileAccess | 5 - try/catch File access failure
+            SystemInfoManager.GET_SYSTEM_MESSAGE(6,24,10,5);
             // ############################################################
 
             e.printStackTrace();

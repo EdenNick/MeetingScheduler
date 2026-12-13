@@ -22,7 +22,7 @@ public class MeetingScheduler {
         System.out.println("Hello, World!");
         
         // Initialize global values
-        SystemInfoManager.Inititlaize_Global_States();
+        mainMessageInit();
 
         // System Message
         // 1 - START | 1 - MeetingScheduler | 1 - SYSTEM-START | 1 - System Startup successful
@@ -47,5 +47,15 @@ public class MeetingScheduler {
         System.out.println("Goodbye World");
 
     } // main(String[] args)
+
+
+    /**
+     * mainMessageInit()
+     * Description: Initialize global messages
+     */
+    public static void mainMessageInit() {
+        // Initialize global values
+        SystemInfoManager.Inititlaize_Global_States();
+    }
 
 } // MeetingScheduler

@@ -31,7 +31,6 @@ import meeting_scheduler.SystemInfoManager;
 import meeting_scheduler.SystemManagement.ManageAppWindow;
 import meeting_scheduler.SystemManagement.ManageScenes;
 import meeting_scheduler.global;
-// ############################################################
 
 
 
@@ -261,6 +260,7 @@ public class SceneMainMenu {
         // End program button
         // ############################################################
         this.ButtonEndProgram = new Button("End program");
+        this.ButtonEndProgram.setId(DataSceneIDs.MAIN_BUTN_CLSE);
         this.ButtonEndProgram.setOnAction(this.eventCloseProgram);
         this.ButtonEndProgram.getStyleClass().add(this.STYLE_TWO);
         this.ButtonEndProgram.setPrefWidth(this.WIDTH_ONE);
@@ -270,6 +270,7 @@ public class SceneMainMenu {
         // Data card page button
         // ############################################################
         this.ButtonDataCardPage = new Button("Manage Data Cards");
+        this.ButtonDataCardPage.setId(DataSceneIDs.MAIN_BUTN_CARD);
         this.ButtonDataCardPage.setOnAction(this.eventScenechangeDataCard);
         this.ButtonDataCardPage.setPrefWidth(this.WIDTH_TWO);
         this.ButtonDataCardPage.setPrefHeight(this.HEIGHT_TWO);
@@ -277,7 +278,8 @@ public class SceneMainMenu {
         
         // Schedule page button
         // ############################################################
-        this.ButtonSchedulePage = new Button("Schedule"); 
+        this.ButtonSchedulePage = new Button("Schedule");
+        this.ButtonSchedulePage.setId(DataSceneIDs.MAIN_BUTN_INST);
         this.ButtonSchedulePage.setOnAction(this.eventSceneChangeSchedule);
         this.ButtonSchedulePage.setPrefWidth(this.WIDTH_TWO);
         this.ButtonSchedulePage.setPrefHeight(this.HEIGHT_TWO);
@@ -286,6 +288,7 @@ public class SceneMainMenu {
         // Schedule page button
         // ############################################################
         this.ButtonInstructionPage = new Button("Instructions");
+        this.ButtonInstructionPage.setId(DataSceneIDs.MAIN_BUTN_SCHD);
         this.ButtonInstructionPage.setOnAction(this.eventSceneChangeInstruction);
         this.ButtonInstructionPage.setPrefWidth(this.WIDTH_TWO);
         this.ButtonInstructionPage.setPrefHeight(this.HEIGHT_TWO);

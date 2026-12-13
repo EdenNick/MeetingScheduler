@@ -28,6 +28,14 @@ dependencies {
     // json
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.20.0'
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.20.0'
+
+    // TestFX for javaFX testing
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+
+    testImplementation 'org.testfx:testfx-core:4.0.18'
+    testImplementation 'org.testfx:testfx-junit5:4.0.18'
+
+    testImplementation 'org.hamcrest:hamcrest:2.2'
 }
 
 javafx {
@@ -46,7 +54,7 @@ java {
 }
 
 application {
-    // Define the main class for the application. app\src\main\java\meeting_scheduler\PresentationLayer\MeetingScheduler.java
+    // Define the main class for the application. app\src\main\java\meeting_scheduler\MeetingScheduler.java
     mainClass = 'meeting_scheduler.MeetingScheduler'
 }
 
@@ -61,6 +69,11 @@ tasks.named('run', JavaExec) {
 
 
 test {
+
+    useJUnitPlatform()
+    
+    workingDir = project.projectDir.parentFile
+
     testLogging {
         events "passed", "failed", "skipped"
     }

@@ -3,13 +3,19 @@
 package meeting_scheduler;
 // ############################################################
 
-
+// IMPORTS
+// ############################################################
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.testfx.api.FxAssert;
 import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.matcher.base.NodeMatchers;
 
+import javafx.scene.control.Button;
 import javafx.stage.Stage;
+import meeting_scheduler.SceneManagement.DataSceneIDs;
 import meeting_scheduler.SystemManagement.ManageAppWindow;
 // ############################################################
 
@@ -66,12 +72,9 @@ class AppTest extends ApplicationTest {
 
         testApp.start(ApplicationStage);
             
-    }
+    } // start()
 
-
-
-    /**
-     * MAIN MENU SCENE TESTS
+    /** 
      * - Testing to ensure all ui components are in the main menu, in the correct position and can be used
      */
     @Nested
@@ -90,49 +93,55 @@ class AppTest extends ApplicationTest {
          * 4. All buttons can be clicked by the user
          * 
          */
-
-        // Button testButtonMenu = lookup("#" + DataSceneIDs.MAIN_BUTN_CLSE).queryButton();
-        // RUN  C:\Users\Under\Desktop\programmingprojects\Java projects\Meeting_Scheduler
-        // TEST C:\Users\Under\Desktop\programmingprojects\Java projects\Meeting_Scheduler\app
-        //
+        
 
         /**
          * Verifies the existence of all buttons on the main menu scene
          */
         @Test
-        @DisplayName("Button Existence Test")
-        void buttonExistence() {
-            
-            // use lookup with testfx
-            // assertNotNull(testButtonMenu);
-        }
+        @DisplayName("Button Information Test")
+        void ButtonFunctionalityTest() {
 
-        /**
-         * Verifies that all buttons are within their correct locations on the main menu scene
-         */
-        @Test
-        @DisplayName("Button Location Test")
-        void buttonLocationTest() {
+            // BUTTON - Program close
+            // ############################################################
+            Button testButtonCLSE = lookup("#" + DataSceneIDs.MAIN_BUTN_CLSE).queryButton();    // Assign Button
+            Assertions.assertNotNull(testButtonCLSE);                                           // Check not null
+            FxAssert.verifyThat(testButtonCLSE, NodeMatchers.isVisible());                      // is visible
+            FxAssert.verifyThat(testButtonCLSE, NodeMatchers.isEnabled());                      // if enabled   ->  can function                      
+            Assertions.assertFalse(testButtonCLSE.isMouseTransparent());                        // return true  ->  mouse can interact with the button
+            // ############################################################
 
-        }
 
-        /**
-         * Verifies the buttons graphical positions and properites
-         */
-        @Test
-        @DisplayName("Button Graphical Test")
-        void buttonGraphicsTest() {
+            // BUTTON - DataCard page
+            // ############################################################
+            Button testButtonCARD = lookup("#" + DataSceneIDs.MAIN_BUTN_CARD).queryButton();    // Assign Button 
+            Assertions.assertNotNull(testButtonCARD);                                           // Check not null
+            FxAssert.verifyThat(testButtonCARD, NodeMatchers.isVisible());                      // is visible
+            FxAssert.verifyThat(testButtonCARD, NodeMatchers.isEnabled());                      // if enabled   ->  can function
+            Assertions.assertFalse(testButtonCARD.isMouseTransparent());                        // return true  ->  mouse can interact with the button
+            // ############################################################
 
-        }
 
-        /**
-         * 
-         */
-        @Test
-        @DisplayName("Button Property Test")
-        void buttonPropertyTest() {
+            // BUTTON - Instruction Page
+            // ############################################################
+            Button testButtonINST = lookup("#" + DataSceneIDs.MAIN_BUTN_INST).queryButton();    // Assign Button 
+            Assertions.assertNotNull(testButtonINST);                                           // Check not null
+            FxAssert.verifyThat(testButtonINST, NodeMatchers.isVisible());                      // is visible
+            FxAssert.verifyThat(testButtonINST, NodeMatchers.isEnabled());                      // if enabled   ->  can function                      
+            Assertions.assertFalse(testButtonINST.isMouseTransparent());                        // return true  ->  mouse can interact with the button
+            // ############################################################
 
-        }
+
+            // BUTTON - Schedule Page
+            // ############################################################
+            Button testButtonSCHD = lookup("#" + DataSceneIDs.MAIN_BUTN_SCHD).queryButton();    // Assign Button 
+            Assertions.assertNotNull(testButtonSCHD);                                           // Check not null
+            FxAssert.verifyThat(testButtonSCHD, NodeMatchers.isVisible());                      // is visible
+            FxAssert.verifyThat(testButtonSCHD, NodeMatchers.isEnabled());                      // if enabled   ->  can function                      
+            Assertions.assertFalse(testButtonSCHD.isMouseTransparent());                        // return true  ->  mouse can interact with the button
+            // ############################################################
+
+        } // buttonExistence()
 
 
 
@@ -310,6 +319,10 @@ class AppTest extends ApplicationTest {
          */
 
     } // SCHEDULESCENETESTS{}
+    
+    
+    
+    // } //GUITESTS {}
 
 
 

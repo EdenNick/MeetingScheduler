@@ -242,7 +242,7 @@ public class SceneMainMenu {
      */
     private void NodeConstructionSet() {
         // menu button holder node
-        ButtonHolderVBox= new VBox(this.SPACING);
+        ButtonHolderVBox = new VBox(this.SPACING);
         ButtonHolderVBox.getStyleClass().add(this.STYLE_ONE);
         ButtonHolderVBox.setPrefWidth(ManageScenes.WindowWidth / 1.5);
         ButtonHolderVBox.setPrefHeight(ManageScenes.WindowHeight / 1.5);

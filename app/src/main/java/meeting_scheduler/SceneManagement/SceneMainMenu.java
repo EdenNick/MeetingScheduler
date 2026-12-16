@@ -279,7 +279,7 @@ public class SceneMainMenu {
         // Schedule page button
         // ############################################################
         this.ButtonSchedulePage = new Button("Schedule");
-        this.ButtonSchedulePage.setId(DataSceneIDs.MAIN_BUTN_INST);
+        this.ButtonSchedulePage.setId(DataSceneIDs.MAIN_BUTN_SCHD);
         this.ButtonSchedulePage.setOnAction(this.eventSceneChangeSchedule);
         this.ButtonSchedulePage.setPrefWidth(this.WIDTH_TWO);
         this.ButtonSchedulePage.setPrefHeight(this.HEIGHT_TWO);
@@ -288,7 +288,7 @@ public class SceneMainMenu {
         // Schedule page button
         // ############################################################
         this.ButtonInstructionPage = new Button("Instructions");
-        this.ButtonInstructionPage.setId(DataSceneIDs.MAIN_BUTN_SCHD);
+        this.ButtonInstructionPage.setId(DataSceneIDs.MAIN_BUTN_INST);
         this.ButtonInstructionPage.setOnAction(this.eventSceneChangeInstruction);
         this.ButtonInstructionPage.setPrefWidth(this.WIDTH_TWO);
         this.ButtonInstructionPage.setPrefHeight(this.HEIGHT_TWO);

@@ -3,8 +3,9 @@
 package meeting_scheduler;
 // ############################################################
 
-// IMPORTS
-// ############################################################
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -12,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import org.testfx.api.FxAssert;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
+import org.testfx.util.WaitForAsyncUtils;
 
 import javafx.geometry.Point2D;
 import javafx.scene.Scene;
@@ -235,49 +237,86 @@ class AppTest extends ApplicationTest {
          * 
          */
 
+        @Test
+        @DisplayName("Scene Change between main menu and Intruction scenes")
+        void ScenChangeInstruction() {
+            
+            // Assign and Assert the existence of the Intsruction scene change button within the main menu
+            Button testButtonINST = lookup("#" + DataSceneIDs.MAIN_BUTN_INST).queryButton();    // Assign Button 
+            Assertions.assertNotNull(testButtonINST); 
+            
+            // Click on the button
+            testButtonINST.fire();
 
-        @Nested
-        class instructionSceneTest {
-
-            @Test
-            void toInstruction() {
-
+            // ensure the scene has enugh time to change to the next one
+            try {
+                WaitForAsyncUtils.waitFor(5, TimeUnit.SECONDS, () -> !lookup("#" + DataSceneIDs.INST_BUTN_MENU).tryQuery().isEmpty());
+            } catch (TimeoutException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
             }
 
-            void fromInstruction() {
+            // Assign and assert the return to main menu button
+            Button testButtonRTRN = lookup("#" + DataSceneIDs.INST_BUTN_MENU).queryButton();    // Assign Button 
+            Assertions.assertNotNull(testButtonRTRN);
 
-            }
-        } // instructionSceneTest{}
+            // Click on the button
+            testButtonRTRN.fire();
 
-        @Nested
-        class DataCardSceneTest {
-
-            @Test
-            void toDataCard() {
-
-            }
-
-            @Test
-            void fromDataCard() {
-                
+            // ensure the scene has enugh time to change to the next one
+            try {
+                WaitForAsyncUtils.waitFor(5, TimeUnit.SECONDS, () -> !lookup("#" + DataSceneIDs.MAIN_BUTN_CLSE).tryQuery().isEmpty());
+            } catch (TimeoutException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
             }
 
-        } // DataCardSceneTest{}
+            // Assign and Assert the existence of the end End program button
+            // this button only exist on the main menu scene
+            // DO NOT CLICK THE BUTTON -> it may cause problems in the testing environment
+            Button testButtonCLSE = lookup("#" + DataSceneIDs.MAIN_BUTN_CLSE).queryButton();    // Assign Button 
+            Assertions.assertNotNull(testButtonCLSE);
 
-        @Nested
-        class SchedulingSceneTest {
+        } // ScenChangeInstruction()
 
-            @Test
-            void toScheduling() {
 
-            }
 
-            @Test
-            void fromScheduling() {
-                
-            }
+        @Test
+        @DisplayName("Scene Change between main menu and DataCard scenes")
+        void ScenChangeDataCard() {
+            Button testButtonCARD = lookup("#" + DataSceneIDs.MAIN_BUTN_CARD).queryButton();    // Assign Button
+            
+            // fire button
 
-        } // SchedulingSceneTest{}
+            // Assign return to main menu button
+
+            // Fire
+
+            // Assign End program button
+            
+            // check existence
+
+        } // ScenChangeDataCard()
+
+
+
+        @Test
+        @DisplayName("Scene Change between main menu and Scheduler scenes")
+        void ScenChangeSchedule() {
+            Button testButtonSCHD = lookup("#" + DataSceneIDs.MAIN_BUTN_SCHD).queryButton();    // Assign Button
+            
+            // fire button
+
+            // Assign return to main menu button
+
+            // Fire
+
+            // Assign End program button
+            
+            // check existence
+
+        } // ScenChangeSchedule()
+
 
     } // SCENECHANGETESTS{}
 

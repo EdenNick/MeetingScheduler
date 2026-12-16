@@ -13,6 +13,8 @@ import org.testfx.api.FxAssert;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
 
+import javafx.geometry.Point2D;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import meeting_scheduler.SceneManagement.DataSceneIDs;
@@ -59,7 +61,7 @@ class AppTest extends ApplicationTest {
      */
 
     
-
+    private Scene TestingScene;
 
     @Override 
     public void start(Stage ApplicationStage) throws Exception {
@@ -71,6 +73,8 @@ class AppTest extends ApplicationTest {
         ManageAppWindow testApp = new ManageAppWindow();
 
         testApp.start(ApplicationStage);
+
+        TestingScene = ApplicationStage.getScene();
             
     } // start()
 
@@ -79,66 +83,119 @@ class AppTest extends ApplicationTest {
      */
     @Nested
     @DisplayName("MAIN MENU SCENE TESTS")
+    @SuppressWarnings("unused")
     class MAINMENUSCENETESTS {
 
-        /**
-         * TODO:
-         * 
-         * 1. All buttons exist
-         * 
-         * 2. all buttons are in the correct location
-         * 
-         * 3. All buttons are the correct size
-         * 
-         * 4. All buttons can be clicked by the user
-         * 
-         */
-        
 
         /**
-         * Verifies the existence of all buttons on the main menu scene
+         * Verifies for all buttons within the aim menu scene
+         * - They exist
+         * - They are visible
+         * - They can function
+         * - they can be clicked
+         * - they are viewable to the user
+         * 
          */
         @Test
         @DisplayName("Button Information Test")
         void ButtonFunctionalityTest() {
 
+            // Main menu scene retrieval
+            Scene   testSceneMainMenu = TestingScene;
+
+            // Scene coordinates
+            final Point2D WindowSizeTopLeft   = new Point2D(0, 0);
+            final Point2D WindowSizeBotRight  = new Point2D(testSceneMainMenu.getWidth(), testSceneMainMenu.getHeight());
+
+            // stores button node coordinates for the top left position and bottom right position
+            Point2D posTopLeft;
+            Point2D posBotRight;
+            
+            
             // BUTTON - Program close
             // ############################################################
             Button testButtonCLSE = lookup("#" + DataSceneIDs.MAIN_BUTN_CLSE).queryButton();    // Assign Button
-            Assertions.assertNotNull(testButtonCLSE);                                           // Check not null
-            FxAssert.verifyThat(testButtonCLSE, NodeMatchers.isVisible());                      // is visible
-            FxAssert.verifyThat(testButtonCLSE, NodeMatchers.isEnabled());                      // if enabled   ->  can function                      
-            Assertions.assertFalse(testButtonCLSE.isMouseTransparent());                        // return true  ->  mouse can interact with the button
+            
+            posTopLeft  = testButtonCLSE.localToScene(0,0);
+            posBotRight = testButtonCLSE.localToScene(testButtonCLSE.getWidth(),testButtonCLSE.getHeight());
+
+            // functionality
+            Assertions.assertNotNull(testButtonCLSE);                               // Check not null
+            FxAssert.verifyThat(testButtonCLSE, NodeMatchers.isVisible());          // is visible
+            FxAssert.verifyThat(testButtonCLSE, NodeMatchers.isEnabled());          // if enabled   ->  can function                      
+            Assertions.assertFalse(testButtonCLSE.isMouseTransparent());            // return true  ->  mouse can interact with the button
+            
+            // Position
+            Assertions.assertTrue(WindowSizeTopLeft.getX() < posTopLeft.getX());    // top left coordinates are within scene size
+            Assertions.assertTrue(WindowSizeTopLeft.getY() < posTopLeft.getX());    // (i.e greater than (0,0)) 
+            Assertions.assertTrue(WindowSizeBotRight.getX() > posBotRight.getX());  // bottom right coordinates are within scene size
+            Assertions.assertTrue(WindowSizeBotRight.getY() > posBotRight.getY());  // (i.e less than scene width and height)
             // ############################################################
+
 
 
             // BUTTON - DataCard page
             // ############################################################
             Button testButtonCARD = lookup("#" + DataSceneIDs.MAIN_BUTN_CARD).queryButton();    // Assign Button 
-            Assertions.assertNotNull(testButtonCARD);                                           // Check not null
-            FxAssert.verifyThat(testButtonCARD, NodeMatchers.isVisible());                      // is visible
-            FxAssert.verifyThat(testButtonCARD, NodeMatchers.isEnabled());                      // if enabled   ->  can function
-            Assertions.assertFalse(testButtonCARD.isMouseTransparent());                        // return true  ->  mouse can interact with the button
+            
+            posTopLeft  = testButtonCARD.localToScene(0,0);
+            posBotRight = testButtonCARD.localToScene(testButtonCARD.getWidth(),testButtonCARD.getHeight());
+
+            // functionality
+            Assertions.assertNotNull(testButtonCARD);                               // Check not null
+            FxAssert.verifyThat(testButtonCARD, NodeMatchers.isVisible());          // is visible
+            FxAssert.verifyThat(testButtonCARD, NodeMatchers.isEnabled());          // if enabled   ->  can function                      
+            Assertions.assertFalse(testButtonCARD.isMouseTransparent());            // return true  ->  mouse can interact with the button
+            
+            // Position
+            Assertions.assertTrue(WindowSizeTopLeft.getX() < posTopLeft.getX());    // top left coordinates are within scene size
+            Assertions.assertTrue(WindowSizeTopLeft.getY() < posTopLeft.getX());    // (i.e greater than (0,0)) 
+            Assertions.assertTrue(WindowSizeBotRight.getX() > posBotRight.getX());  // bottom right coordinates are within scene size
+            Assertions.assertTrue(WindowSizeBotRight.getY() > posBotRight.getY());  // (i.e less than scene width and height)
             // ############################################################
+
 
 
             // BUTTON - Instruction Page
             // ############################################################
             Button testButtonINST = lookup("#" + DataSceneIDs.MAIN_BUTN_INST).queryButton();    // Assign Button 
-            Assertions.assertNotNull(testButtonINST);                                           // Check not null
-            FxAssert.verifyThat(testButtonINST, NodeMatchers.isVisible());                      // is visible
-            FxAssert.verifyThat(testButtonINST, NodeMatchers.isEnabled());                      // if enabled   ->  can function                      
-            Assertions.assertFalse(testButtonINST.isMouseTransparent());                        // return true  ->  mouse can interact with the button
+            
+            posTopLeft  = testButtonINST.localToScene(0,0);
+            posBotRight = testButtonINST.localToScene(testButtonINST.getWidth(),testButtonINST.getHeight());
+
+            // functionality
+            Assertions.assertNotNull(testButtonINST);                               // Check not null
+            FxAssert.verifyThat(testButtonINST, NodeMatchers.isVisible());          // is visible
+            FxAssert.verifyThat(testButtonINST, NodeMatchers.isEnabled());          // if enabled   ->  can function                      
+            Assertions.assertFalse(testButtonINST.isMouseTransparent());            // return true  ->  mouse can interact with the button
+            
+            // Position
+            Assertions.assertTrue(WindowSizeTopLeft.getX() < posTopLeft.getX());    // top left coordinates are within scene size
+            Assertions.assertTrue(WindowSizeTopLeft.getY() < posTopLeft.getX());    // (i.e greater than (0,0)) 
+            Assertions.assertTrue(WindowSizeBotRight.getX() > posBotRight.getX());  // bottom right coordinates are within scene size
+            Assertions.assertTrue(WindowSizeBotRight.getY() > posBotRight.getY());  // (i.e less than scene width and height)
             // ############################################################
+
 
 
             // BUTTON - Schedule Page
             // ############################################################
             Button testButtonSCHD = lookup("#" + DataSceneIDs.MAIN_BUTN_SCHD).queryButton();    // Assign Button 
-            Assertions.assertNotNull(testButtonSCHD);                                           // Check not null
-            FxAssert.verifyThat(testButtonSCHD, NodeMatchers.isVisible());                      // is visible
-            FxAssert.verifyThat(testButtonSCHD, NodeMatchers.isEnabled());                      // if enabled   ->  can function                      
-            Assertions.assertFalse(testButtonSCHD.isMouseTransparent());                        // return true  ->  mouse can interact with the button
+            
+            posTopLeft  = testButtonSCHD.localToScene(0,0);
+            posBotRight = testButtonSCHD.localToScene(testButtonSCHD.getWidth(),testButtonSCHD.getHeight());
+
+            // functionality
+            Assertions.assertNotNull(testButtonSCHD);                               // Check not null
+            FxAssert.verifyThat(testButtonSCHD, NodeMatchers.isVisible());          // is visible
+            FxAssert.verifyThat(testButtonSCHD, NodeMatchers.isEnabled());          // if enabled   ->  can function                      
+            Assertions.assertFalse(testButtonSCHD.isMouseTransparent());            // return true  ->  mouse can interact with the button
+            
+            // Position
+            Assertions.assertTrue(WindowSizeTopLeft.getX() < posTopLeft.getX());    // top left coordinates are within scene size
+            Assertions.assertTrue(WindowSizeTopLeft.getY() < posTopLeft.getX());    // (i.e greater than (0,0)) 
+            Assertions.assertTrue(WindowSizeBotRight.getX() > posBotRight.getX());  // bottom right coordinates are within scene size
+            Assertions.assertTrue(WindowSizeBotRight.getY() > posBotRight.getY());  // (i.e less than scene width and height)
             // ############################################################
 
         } // buttonExistence()
@@ -157,6 +214,7 @@ class AppTest extends ApplicationTest {
      */
     @Nested
     @DisplayName("SCENE CHANGE TESTS")
+    @SuppressWarnings("unused")
     class SCENECHANGETESTS {
 
         /**
@@ -233,6 +291,7 @@ class AppTest extends ApplicationTest {
      */
     @Nested
     @DisplayName("INSTRUCTION SCENE TESTS")
+    @SuppressWarnings("unused")
     class INSTRUCTIONSCENETESTS {
         
         /**
@@ -260,6 +319,7 @@ class AppTest extends ApplicationTest {
      */
     @Nested
     @DisplayName("DATACARD SCENE TESTS")
+    @SuppressWarnings("unused")
     class DATACARDSCENETESTS {
 
         /**
@@ -301,6 +361,7 @@ class AppTest extends ApplicationTest {
      */
     @Nested
     @DisplayName("SCHEDULE SCENE TESTS")
+    @SuppressWarnings("unused")
     class SCHEDULESCENETESTS {
 
         /**

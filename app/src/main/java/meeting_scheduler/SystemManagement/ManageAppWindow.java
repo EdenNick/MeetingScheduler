@@ -27,8 +27,8 @@ public class ManageAppWindow extends Application {
     @Override
     public void start(Stage stage) {
 
-        System.out.println("Working directory: "
-            + System.getProperty("user.dir"));
+        // TODO: remove when finished testing
+        // System.out.println("Working directory: " + System.getProperty("user.dir"));
             
         // SceneManager - manages various scenes contained within the appliation
         ManageAppWindow.SceneManager = new ManageScenes(stage);

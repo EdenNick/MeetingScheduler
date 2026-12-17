@@ -148,7 +148,7 @@ public class SceneMainMenu {
         this.ApplicationStage.show();
 
         // Unfades the stage
-        TransitionUnFadeMenu.play();
+        this.TransitionUnFadeMenu.play();
 
         // System Message
         // ############################################################

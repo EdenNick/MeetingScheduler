@@ -3,10 +3,13 @@
 package meeting_scheduler;
 // ############################################################
 
+import java.io.OutputStream;
+import java.io.PrintStream;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -15,6 +18,7 @@ import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.matcher.base.NodeMatchers;
 import org.testfx.util.WaitForAsyncUtils;
 
+import javafx.application.Platform;
 import javafx.geometry.Point2D;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -79,6 +83,12 @@ class AppTest extends ApplicationTest {
         TestingScene = ApplicationStage.getScene();
             
     } // start()
+
+
+    @BeforeAll
+    static void StopSystemPrint() {
+        System.setOut(new PrintStream(OutputStream.nullOutputStream()));
+    }
 
     /** 
      * - Testing to ensure all ui components are in the main menu, in the correct position and can be used
@@ -219,63 +229,61 @@ class AppTest extends ApplicationTest {
     @SuppressWarnings("unused")
     class SCENECHANGETESTS {
 
-        /**
-         * 
-         * TODO:
-         * 
-         * Goup A:
-         * 1. Main menu to instruction page
-         * 2. instruction page to main menu
-         * 
-         * Group B:
-         * 1. Main menu to DataCard Page
-         * 2. Datacard page to main menu
-         * 
-         * Group C:
-         * 1. Main Menu to Scheduling Page
-         * 2. Scheduling Page to Main menu
-         * 
-         */
+
 
         @Test
         @DisplayName("Scene Change between main menu and Intruction scenes")
         void ScenChangeInstruction() {
-            
-            // Assign and Assert the existence of the Intsruction scene change button within the main menu
-            Button testButtonINST = lookup("#" + DataSceneIDs.MAIN_BUTN_INST).queryButton();    // Assign Button 
-            Assertions.assertNotNull(testButtonINST); 
-            
-            // Click on the button
-            testButtonINST.fire();
 
-            // ensure the scene has enugh time to change to the next one
+            // Main menu scene
+            // ############################################################
+            Platform.runLater(() -> {                                                                                                                        
+                Button testButtonINST = lookup("#" + DataSceneIDs.MAIN_BUTN_INST).queryButton();    // Assign Scene change button
+                Assertions.assertNotNull(testButtonINST);                                           // Assert existence
+                testButtonINST.fire();                                                              // Fire button
+            });  
+            // ############################################################
+
+            WaitForAsyncUtils.waitForFxEvents();
+
+            // Instruction Scene
+            // ############################################################
+            // ensure the scene has enough time to change to the next one TODO: may chnage the time to a class variable
             try {
                 WaitForAsyncUtils.waitFor(5, TimeUnit.SECONDS, () -> !lookup("#" + DataSceneIDs.INST_BUTN_MENU).tryQuery().isEmpty());
             } catch (TimeoutException e) {
-                // TODO Auto-generated catch block
+                // TODO: Possibly Input message
                 e.printStackTrace();
             }
+            
+            Platform.runLater(() -> {
+                Button testButtonRTRN = lookup("#" + DataSceneIDs.INST_BUTN_MENU).queryButton();    // Assign Scene change button
+                Assertions.assertNotNull(testButtonRTRN);                                           // Assert existence          
+                testButtonRTRN.fire();                                                              // Fire button  
+            });              
+            // ############################################################
 
-            // Assign and assert the return to main menu button
-            Button testButtonRTRN = lookup("#" + DataSceneIDs.INST_BUTN_MENU).queryButton();    // Assign Button 
-            Assertions.assertNotNull(testButtonRTRN);
+            WaitForAsyncUtils.waitForFxEvents();
 
-            // Click on the button
-            testButtonRTRN.fire();
-
-            // ensure the scene has enugh time to change to the next one
-            try {
+            // Main menu scene
+            // ############################################################
+            // ensure the scene has enugh time to change to the next one TODO: may chnage the time to a class variable
+            try {                                                                                                                     
                 WaitForAsyncUtils.waitFor(5, TimeUnit.SECONDS, () -> !lookup("#" + DataSceneIDs.MAIN_BUTN_CLSE).tryQuery().isEmpty());
-            } catch (TimeoutException e) {
-                // TODO Auto-generated catch block
+            } catch (TimeoutException e) {                                                                                            
+                // TODO: Possibly Input message
                 e.printStackTrace();
             }
+            Platform.runLater(() -> { 
+                // this button only exists in the main menu scene
+                // DO NOT CLICK THE BUTTON -> it may cause problems in the testing environment
+                Button testButtonCLSE = lookup("#" + DataSceneIDs.MAIN_BUTN_CLSE).queryButton();    // Assign Scene change button
+                Assertions.assertNotNull(testButtonCLSE);                                           // Assert existence     
+            });     
+            // ############################################################
 
-            // Assign and Assert the existence of the end End program button
-            // this button only exist on the main menu scene
-            // DO NOT CLICK THE BUTTON -> it may cause problems in the testing environment
-            Button testButtonCLSE = lookup("#" + DataSceneIDs.MAIN_BUTN_CLSE).queryButton();    // Assign Button 
-            Assertions.assertNotNull(testButtonCLSE);
+            WaitForAsyncUtils.waitForFxEvents();
+
 
         } // ScenChangeInstruction()
 
@@ -284,17 +292,56 @@ class AppTest extends ApplicationTest {
         @Test
         @DisplayName("Scene Change between main menu and DataCard scenes")
         void ScenChangeDataCard() {
-            Button testButtonCARD = lookup("#" + DataSceneIDs.MAIN_BUTN_CARD).queryButton();    // Assign Button
             
-            // fire button
+            WaitForAsyncUtils.waitForFxEvents();
 
-            // Assign return to main menu button
+            // Main menu scene
+            // ############################################################
+            Platform.runLater(() -> {                                                                                                                        
+                Button testButtonINST = lookup("#" + DataSceneIDs.MAIN_BUTN_CARD).queryButton();    // Assign Scene change button
+                Assertions.assertNotNull(testButtonINST);                                           // Assert existence
+                testButtonINST.fire();                                                              // Fire button
+            });  
+            // ############################################################
 
-            // Fire
+            WaitForAsyncUtils.waitForFxEvents();
 
-            // Assign End program button
-            
-            // check existence
+            // DataCard Scene
+            // ############################################################
+            // ensure the scene has enough time to change to the next one TODO: may chnage the time to a class variable
+            try {                                                                                                                     
+                WaitForAsyncUtils.waitFor(5, TimeUnit.SECONDS, () -> !lookup("#" + DataSceneIDs.DATA_BUTN_MENU).tryQuery().isEmpty());
+            } catch (TimeoutException e) {                                                                                            
+                // TODO: Possibly Input message
+                e.printStackTrace();
+            } 
+            Platform.runLater(() -> {
+                Button testButtonRTRN = lookup("#" + DataSceneIDs.DATA_BUTN_MENU).queryButton();    // Assign Scene change button
+                Assertions.assertNotNull(testButtonRTRN);                                           // Assert existence          
+                testButtonRTRN.fire();                                                              // Fire button  
+            });              
+            // ############################################################
+
+            WaitForAsyncUtils.waitForFxEvents();
+
+            // Main menu scene
+            // ############################################################
+            // ensure the scene has enugh time to change to the next one TODO: may chnage the time to a class variable
+            try {                                                                                                                     
+                WaitForAsyncUtils.waitFor(5, TimeUnit.SECONDS, () -> !lookup("#" + DataSceneIDs.MAIN_BUTN_CLSE).tryQuery().isEmpty());
+            } catch (TimeoutException e) {                                                                                            
+                // TODO: Possibly Input message
+                e.printStackTrace();
+            }
+            Platform.runLater(() -> { 
+                // this button only exists in the main menu scene
+                // DO NOT CLICK THE BUTTON -> it may cause problems in the testing environment
+                Button testButtonCLSE = lookup("#" + DataSceneIDs.MAIN_BUTN_CLSE).queryButton();    // Assign Scene change button
+                Assertions.assertNotNull(testButtonCLSE);                                           // Assert existence     
+            });     
+            // ############################################################
+
+            WaitForAsyncUtils.waitForFxEvents();
 
         } // ScenChangeDataCard()
 
@@ -303,17 +350,56 @@ class AppTest extends ApplicationTest {
         @Test
         @DisplayName("Scene Change between main menu and Scheduler scenes")
         void ScenChangeSchedule() {
-            Button testButtonSCHD = lookup("#" + DataSceneIDs.MAIN_BUTN_SCHD).queryButton();    // Assign Button
             
-            // fire button
+            WaitForAsyncUtils.waitForFxEvents();
 
-            // Assign return to main menu button
+            // Main menu scene
+            // ############################################################
+            Platform.runLater(() -> {                                                                                                                        
+                Button testButtonINST = lookup("#" + DataSceneIDs.MAIN_BUTN_SCHD).queryButton();    // Assign Scene change button
+                Assertions.assertNotNull(testButtonINST);                                           // Assert existence
+                testButtonINST.fire();                                                              // Fire button
+            });  
+            // ############################################################
 
-            // Fire
+            WaitForAsyncUtils.waitForFxEvents();
 
-            // Assign End program button
-            
-            // check existence
+            // Schedule Scene
+            // ############################################################
+            // ensure the scene has enough time to change to the next one TODO: may chnage the time to a class variable
+            try {                                                                                                                     
+                WaitForAsyncUtils.waitFor(5, TimeUnit.SECONDS, () -> !lookup("#" + DataSceneIDs.SCHD_BUTN_MENU).tryQuery().isEmpty());
+            } catch (TimeoutException e) {                                                                                            
+                // TODO: Possibly Input message
+                e.printStackTrace();
+            } 
+            Platform.runLater(() -> {
+                Button testButtonRTRN = lookup("#" + DataSceneIDs.SCHD_BUTN_MENU).queryButton();    // Assign Scene change button
+                Assertions.assertNotNull(testButtonRTRN);                                           // Assert existence          
+                testButtonRTRN.fire();                                                              // Fire button  
+            });              
+            // ############################################################
+
+            WaitForAsyncUtils.waitForFxEvents();
+
+            // Main menu scene
+            // ############################################################
+            // ensure the scene has enugh time to change to the next one TODO: may chnage the time to a class variable
+            try {                                                                                                                     
+                WaitForAsyncUtils.waitFor(5, TimeUnit.SECONDS, () -> !lookup("#" + DataSceneIDs.MAIN_BUTN_CLSE).tryQuery().isEmpty());
+            } catch (TimeoutException e) {                                                                                            
+                // TODO: Possibly Input message
+                e.printStackTrace();
+            }
+            Platform.runLater(() -> { 
+                // this button only exists in the main menu scene
+                // DO NOT CLICK THE BUTTON -> it may cause problems in the testing environment
+                Button testButtonCLSE = lookup("#" + DataSceneIDs.MAIN_BUTN_CLSE).queryButton();    // Assign Scene change button
+                Assertions.assertNotNull(testButtonCLSE);                                           // Assert existence     
+            });     
+            // ############################################################
+
+            WaitForAsyncUtils.waitForFxEvents();
 
         } // ScenChangeSchedule()
 
@@ -326,7 +412,7 @@ class AppTest extends ApplicationTest {
 
     /**
      * INSTRUCTION SCENE TESTS
-     * - ensure UI components of the instruction page scene are correctly formatted and in there correct positions
+     * - ensure UI components of the instruction page scene are correctly formatted and in their correct positions
      */
     @Nested
     @DisplayName("INSTRUCTION SCENE TESTS")

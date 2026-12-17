@@ -135,7 +135,7 @@ public class SceneInstructions {
         this.ApplicationStage.show();
 
         // unfades nodes
-        TransitionUnFadeNodes.play();
+        this.TransitionUnFadeNodes.play();
         
 
 

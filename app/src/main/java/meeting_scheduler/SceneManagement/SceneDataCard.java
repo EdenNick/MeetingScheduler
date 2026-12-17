@@ -203,9 +203,6 @@ public class SceneDataCard {
      */
     public void changetoDataCardScene() {
 
-        // unfades nodes
-        effectUnfade.play();
-
         // Gets the current size of the stage
         this.stageWidth   = this.APPLICATION_STAGE.getWidth();
         this.stageHeight  = this.APPLICATION_STAGE.getHeight();
@@ -219,6 +216,9 @@ public class SceneDataCard {
 
         // Shows the change
         this.APPLICATION_STAGE.show();
+
+        // unfades nodes
+        this.effectUnfade.play();
 
 
         // System Message
